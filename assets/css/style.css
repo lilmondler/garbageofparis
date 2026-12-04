@@ -1859,3 +1859,69 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   transform: rotate(-3deg) !important;
   transition-delay: 0.8s !important;
 }
+
+
+/* ============================================================
+   ГЛАВНАЯ: ПРИГЛАШЕНИЕ В РАЗДЕЛ «ЭКОЛОГИЯ»
+   ============================================================ */
+
+.eco-teaser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  grid-template-areas:
+    "kicker kicker"
+    "word   text"
+    "word   link";
+  gap: 0.6rem clamp(1.5rem, 5vw, 4rem);
+  align-items: end;
+  padding: clamp(1.5rem, 4vw, 2.8rem);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow);
+  transform: rotate(-0.5deg);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.eco-teaser:hover { transform: rotate(0deg) translateY(-3px); }
+
+.eco-teaser__kicker {
+  grid-area: kicker;
+  font-family: var(--font-type);
+  font-size: var(--text-xs);
+  color: #e5513f;
+}
+
+.eco-teaser__word {
+  grid-area: word;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.eco-teaser__word .pos { color: #a9a294; font-size: 0.32em; letter-spacing: 0; }
+
+.eco-teaser__text {
+  grid-area: text;
+  font-size: var(--text-md);
+  line-height: 1.55;
+  color: #d8d2c4;
+}
+
+.eco-teaser__link {
+  grid-area: link;
+  justify-self: start;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.7rem;
+  color: #9bb0f0;
+  padding-bottom: 0.3rem;
+  background: var(--scribble-red) no-repeat left bottom / 100% 0.45em;
+}
+
+@media (max-width: 768px) {
+  .eco-teaser {
+    grid-template-columns: 1fr;
+    grid-template-areas: "kicker" "word" "text" "link";
+  }
+}
