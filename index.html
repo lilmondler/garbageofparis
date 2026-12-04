@@ -184,7 +184,12 @@
         <a class="eco-teaser" href="ecology.html">
           <span class="eco-teaser__kicker" data-i18n="index.eco.kicker">§ 08 · ecology</span>
           <span class="eco-teaser__word" data-i18n="index.eco.word">l’addition <span class="pos">n. f.</span></span>
-          <span class="eco-teaser__text" data-i18n="index.eco.text">Every day, each person in France throws away as much as seven baguettes. Every year, the country throws away about 4,000 Eiffel Towers of rubbish. Who pays the bill?</span>
+          <!-- Живой счётчик: считает main.js (initLiveWaste) -->
+          <span class="eco-teaser__live">
+            <span class="eco-teaser__lead" data-i18n="index.eco.lead">since you opened this page, France has thrown away</span>
+            <span class="eco-teaser__number" aria-hidden="true"><span data-live-waste>0</span> <span class="eco-teaser__unit" data-i18n="eco.r.kg">kg</span></span>
+          </span>
+          <span class="eco-teaser__text" data-i18n="index.eco.text">of household rubbish. Every day, each of us throws away as much as seven baguettes. Who pays the bill?</span>
           <span class="eco-teaser__link" data-i18n="index.eco.link">see the bill →</span>
         </a>
       </div>

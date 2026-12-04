@@ -29,9 +29,6 @@
      ДАННЫЕ
      ---------------------------------------------------------- */
 
-  // Франция собирает ~41 млн тонн бытовых отходов в год (ADEME / Insee, 2021)
-  const FRANCE_KG_PER_YEAR = 41e9;
-  const KG_PER_SECOND = FRANCE_KG_PER_YEAR / (365.25 * 24 * 3600);
   const BAGUETTE_KG = 0.25;
 
   // Чек: значения на одного человека за год
@@ -259,34 +256,7 @@
     return `<svg class="${cls || ''}" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g filter="url(#sketch)"><use href="#${id}"/></g></svg>`;
   }
 
-  /* ----------------------------------------------------------
-     1. ЖИВОЙ СЧЁТЧИК
-     ---------------------------------------------------------- */
-
-  function initLive() {
-    const out = $('eco-live');
-    if (!out) return;
-    const bag = $('eco-live-baguettes');
-    const start = performance.now();
-    let last = -1;
-
-    function tick(now) {
-      const kg = Math.floor(((now - start) / 1000) * KG_PER_SECOND);
-      if (kg !== last) {
-        last = kg;
-        out.textContent = fmt(kg, 0);
-        if (bag) bag.textContent = fmt(Math.floor(kg / BAGUETTE_KG), 0);
-      }
-      requestAnimationFrame(tick);
-    }
-    if (reduceMotion()) {
-      // без анимации: обновляем раз в секунду
-      setInterval(() => tick(performance.now()), 1000);
-      tick(performance.now());
-    } else {
-      requestAnimationFrame(tick);
-    }
-  }
+  /* 1. Живой счётчик — общий для сайта: функция initLiveWaste в main.js */
 
   /* ----------------------------------------------------------
      2. ЧЕК
@@ -467,7 +437,6 @@
 
   function init() {
     if (!$('eco-page')) return;
-    initLive();
     initReceipt();
     initQuiz();
     initPromises();
