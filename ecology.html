@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="eco.title">Ecology — Garbage of Paris</title>
+  <meta name="description" data-i18n-content="eco.desc" content="How much do we buy and throw away? A live counter, a receipt for one year of rubbish, a quiz and what we can do: the ecological side of Garbage of Paris." />
+  <meta name="theme-color" content="#f5f1e9" />
+
+  <!-- Превью ссылки в соцсетях и мессенджерах -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Garbage of Paris" />
+  <meta property="og:title" content="Ecology — Garbage of Paris" />
+  <meta property="og:description" content="How much do we buy and throw away? A live counter, a receipt for one year of rubbish, a quiz and what we can do: the ecological side of Garbage of Paris." />
+  <meta property="og:image" content="https://garbageofparis.fr/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+  <!-- Шрифты: Literata (заголовки и текст) + Caveat (рукописные пометки) + Courier Prime (бирки).
+       Файлы лежат в assets/fonts — без Google Fonts. -->
+  <link rel="preload" href="assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/curious.css" />
+  <link rel="stylesheet" href="assets/css/ecology.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <!-- ==================== ШАПКА ==================== -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation" data-i18n-aria="nav.aria">
+      <a href="index.html" class="nav-logo" aria-label="Garbage of Paris — home" data-i18n-aria="nav.logo">
+        <span class="nav-logo__word">garbage</span>
+        <span class="nav-logo__note">of Paris</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" data-i18n-aria="menu.open">
+        <span class="nav-toggle__open" data-i18n="nav.menu">menu</span><span class="nav-toggle__close" data-i18n="nav.close">close ×</span>
+      </button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html" data-i18n="nav.home">home</a></li>
+        <li><a href="gallery.html" data-i18n="nav.gallery">gallery</a></li>
+        <li><a href="archive.html" data-i18n="nav.archive">archive</a></li>
+        <li><a href="visitors.html" data-i18n="nav.visitors">your finds</a></li>
+        <li><a href="curious.html" data-i18n="nav.curious">curious</a></li>
+        <li><a href="ecology.html" aria-current="page" data-i18n="nav.ecology">ecology</a></li>
+        <li><a href="manifesto.html" data-i18n="nav.manifesto">manifesto</a></li>
+        <li><a href="about.html" data-i18n="nav.about">about</a></li>
+      </ul>
+      <!-- Переключатель языка (переводы — в assets/js/i18n.js) -->
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.aria" hidden>
+        <button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="true">en</button>
+        <button type="button" data-set-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">fr</button>
+        <button type="button" data-set-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">ru</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- Рисунки для викторины и чека -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="t"/>
+          <feDisplacementMap in="SourceGraphic" in2="t" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <!-- глобус -->
+        <symbol id="e-globe" viewBox="0 0 200 200">
+          <circle cx="100" cy="96" r="66" fill="#8fb3e0" stroke="#1c1b18" stroke-width="4"/>
+          <path d="M58 60 C 70 52, 88 58, 92 70 C 96 82, 80 88, 76 100 C 72 112, 60 110, 52 100 C 44 88, 46 70, 58 60 Z" fill="#5f8a5a" stroke="#1c1b18" stroke-width="3"/>
+          <path d="M112 44 C 130 42, 150 56, 156 74 C 140 78, 132 70, 122 74 C 112 78, 104 66, 112 44 Z" fill="#5f8a5a" stroke="#1c1b18" stroke-width="3"/>
+          <path d="M110 108 C 126 102, 146 110, 150 126 C 140 144, 122 150, 112 140 C 102 130, 98 114, 110 108 Z" fill="#5f8a5a" stroke="#1c1b18" stroke-width="3"/>
+          <path d="M100 162 V 180 M70 186 H130" stroke="#1c1b18" stroke-width="5" stroke-linecap="round"/>
+          <path d="M150 150 l 14 4 l -2 14 l -14 -2 z M160 140 l 10 2 l -1 8" fill="#fdfcf7" stroke="#1c1b18" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M40 140 c 8 -4 14 2 20 -2" fill="none" stroke="#cf3b2c" stroke-width="4" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- пластиковая бутылка -->
+        <symbol id="e-plastic" viewBox="0 0 200 200">
+          <rect x="86" y="18" width="28" height="16" rx="3" fill="#233f8f" stroke="#1c1b18" stroke-width="3.5"/>
+          <path d="M90 34 H110 V46 C 110 56, 130 62, 130 80 V96 C 124 100, 124 108, 130 112 V128 C 124 132, 124 140, 130 144 V168 C 130 176, 124 182, 116 182 H84 C 76 182, 70 176, 70 168 V144 C 76 140, 76 132, 70 128 V112 C 76 108, 76 100, 70 96 V80 C 70 62, 90 56, 90 46 Z"
+                fill="#dfe6ea" fill-opacity=".85" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="72" y="112" width="56" height="16" fill="#cf3b2c" stroke="#1c1b18" stroke-width="3"/>
+          <path d="M82 70 V96" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+        </symbol>
+
+        <!-- огрызок яблока -->
+        <symbol id="e-apple" viewBox="0 0 200 200">
+          <path d="M100 30 C 104 22, 112 18, 120 18" fill="none" stroke="#6b4a2a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M104 26 C 118 14, 140 18, 144 30 C 128 36, 114 34, 104 26 Z" fill="#5f8a5a" stroke="#1c1b18" stroke-width="3"/>
+          <path d="M66 44 C 86 34, 114 34, 134 44 C 128 60, 118 70, 118 100 C 118 130, 128 140, 134 156 C 114 168, 86 168, 66 156 C 72 140, 82 130, 82 100 C 82 70, 72 60, 66 44 Z"
+                fill="#f6eccf" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M66 44 C 54 50, 58 58, 66 44 Z M66 156 C 54 150, 58 142, 66 156 Z" fill="#cf3b2c"/>
+          <path d="M60 40 C 80 28, 120 28, 140 40 L134 44 C 114 34, 86 34, 66 44 Z" fill="#cf3b2c" stroke="#1c1b18" stroke-width="3"/>
+          <path d="M60 160 C 80 172, 120 172, 140 160 L134 156 C 114 168, 86 168, 66 156 Z" fill="#cf3b2c" stroke="#1c1b18" stroke-width="3"/>
+          <ellipse cx="94" cy="96" rx="4" ry="7" fill="#3b2a1a"/><ellipse cx="106" cy="104" rx="4" ry="7" fill="#3b2a1a"/>
+          <path d="M100 168 V184" stroke="#6b4a2a" stroke-width="5" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- старый телефон с трещиной -->
+        <symbol id="e-phone" viewBox="0 0 200 200">
+          <rect x="62" y="24" width="76" height="152" rx="14" fill="#2a2925" stroke="#1c1b18" stroke-width="4"/>
+          <rect x="70" y="40" width="60" height="112" rx="3" fill="#8fb3e0" stroke="#1c1b18" stroke-width="3"/>
+          <path d="M82 50 L100 82 L88 98 L112 128 L104 150 M100 82 L122 74" fill="none" stroke="#fdfcf7" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="100" cy="164" r="5" fill="#7a756b"/>
+          <rect x="88" y="30" width="24" height="4" rx="2" fill="#7a756b"/>
+          <path d="M140 60 c 10 -6 18 2 26 -4 M144 80 c 10 -2 14 6 24 2" fill="none" stroke="#cf3b2c" stroke-width="4" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- футболка с бирками -->
+        <symbol id="e-shirt" viewBox="0 0 200 200">
+          <path d="M74 30 C 84 42, 116 42, 126 30 L166 52 L150 86 L134 78 V176 H66 V78 L50 86 L34 52 Z"
+                fill="#fdfcf7" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M66 110 H134 M66 128 H134" stroke="#cf3b2c" stroke-width="6"/>
+          <path d="M120 140 l 22 14 l -8 14 l -22 -14 z" fill="#e8c547" stroke="#1c1b18" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="124" cy="146" r="2.5" fill="#1c1b18"/>
+          <path d="M120 140 C 116 130, 108 128, 104 134" fill="none" stroke="#1c1b18" stroke-width="2"/>
+          <text x="132" y="160" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="10" fill="#1c1b18" transform="rotate(32 132 158)">NEW</text>
+        </symbol>
+
+        <!-- окурок -->
+        <symbol id="e-butt" viewBox="0 0 200 200">
+          <g transform="rotate(-24 100 110)">
+            <rect x="36" y="94" width="76" height="26" rx="4" fill="#fdfcf7" stroke="#1c1b18" stroke-width="4"/>
+            <rect x="108" y="94" width="50" height="26" rx="4" fill="#d9a55b" stroke="#1c1b18" stroke-width="4"/>
+            <path d="M120 98 v18 M132 98 v18 M144 98 v18" stroke="#8a5a20" stroke-width="2.5"/>
+            <path d="M36 96 C 28 100, 28 114, 36 118" fill="#7a756b" stroke="#1c1b18" stroke-width="3"/>
+          </g>
+          <path d="M40 64 C 36 50, 50 44, 46 30 M60 60 C 58 48, 70 42, 66 28" fill="none" stroke="#a3a097" stroke-width="4" stroke-linecap="round"/>
+          <path d="M30 168 C 60 160, 80 176, 110 166 S 160 160, 176 170" fill="none" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+        </symbol>
+
+        <!-- листок календаря -->
+        <symbol id="e-calendar" viewBox="0 0 200 200">
+          <rect x="40" y="38" width="120" height="136" rx="6" fill="#fdfcf7" stroke="#1c1b18" stroke-width="4"/>
+          <path d="M40 44 C 40 40, 44 38, 46 38 H154 C 156 38, 160 40, 160 44 V76 H40 Z" fill="#cf3b2c" stroke="#1c1b18" stroke-width="4"/>
+          <path d="M66 26 V48 M134 26 V48" stroke="#1c1b18" stroke-width="7" stroke-linecap="round"/>
+          <text x="100" y="66" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="18" fill="#fdfcf7">AVRIL</text>
+          <text x="100" y="146" text-anchor="middle" font-family="Literata, Georgia, serif" font-weight="900" font-size="64" fill="#1c1b18">19</text>
+          <ellipse cx="100" cy="126" rx="46" ry="36" fill="none" stroke="#233f8f" stroke-width="4"/>
+        </symbol>
+
+        <!-- батарея и пламя -->
+        <symbol id="e-heat" viewBox="0 0 200 200">
+          <path d="M100 16 C 120 40, 132 52, 126 74 C 120 92, 80 92, 74 74 C 70 60, 84 50, 86 36 C 92 46, 96 50, 100 16 Z" fill="#e8c547" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M100 52 C 108 62, 112 70, 108 78 C 104 86, 94 86, 92 78 C 90 70, 96 64, 100 52 Z" fill="#cf3b2c"/>
+          <rect x="40" y="104" width="120" height="64" rx="8" fill="#b8b2a6" stroke="#1c1b18" stroke-width="4"/>
+          <path d="M64 108 V164 M88 108 V164 M112 108 V164 M136 108 V164" stroke="#8f897d" stroke-width="5"/>
+          <path d="M52 168 V182 M148 168 V182" stroke="#1c1b18" stroke-width="6" stroke-linecap="round"/>
+          <path d="M30 120 c -8 -10 8 -16 0 -26 M174 120 c -8 -10 8 -16 0 -26" fill="none" stroke="#cf3b2c" stroke-width="4" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- стеклянная бутылка (как на странице curious) -->
+        <symbol id="e-glass" viewBox="0 0 200 200">
+          <path d="M90 30 H110 V58 C 110 70, 128 76, 128 96 V160 C 128 168, 124 172, 116 172 H84 C 76 172, 72 168, 72 160 V96 C 72 76, 90 70, 90 58 Z" fill="#5f8a5a" fill-opacity=".8" stroke="#1c1b18" stroke-width="4"/>
+          <rect x="86" y="22" width="28" height="12" rx="3" fill="#7a756b" stroke="#1c1b18" stroke-width="3"/>
+          <path d="M82 100 V150" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+          <path d="M140 70 c 14 0 22 10 22 22 M146 62 l -6 8 l 9 4" fill="none" stroke="#233f8f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+
+        <!-- багет (единица измерения) -->
+        <symbol id="e-baguette" viewBox="0 0 200 200">
+          <g transform="rotate(-30 100 100)">
+            <path d="M20 100 C 20 84, 40 78, 70 78 H150 C 176 78, 184 90, 184 100 C 184 112, 176 122, 150 122 H70 C 40 122, 20 116, 20 100 Z" fill="#d9a55b" stroke="#1c1b18" stroke-width="4"/>
+            <path d="M60 88 l 16 22 M92 86 l 16 24 M124 86 l 16 24 M154 88 l 12 18" stroke="#8a5a20" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </symbol>
+
+      </defs>
+    </svg>
+
+    <div id="eco-page">
+
+    <!-- ==================== ЗАГОЛОВОК ==================== -->
+    <header class="page-head">
+      <div class="container">
+        <div class="page-head__grid">
+          <div>
+            <p class="kicker" data-i18n="eco.kicker">§ 08 · ecology</p>
+            <h1 data-i18n="eco.h1">l’addition <span class="pos">n. f.</span></h1>
+            <p class="page-head__def"><b>1.</b><span class="struck" data-i18n="eco.def">The bill you get at the end of a meal.</span></p>
+            <p class="correction" style="margin-top: .6rem;">
+              <svg class="correction__caret" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18 L10 3 L18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="eco.correction">what the planet pays for everything we throw away</span>
+            </p>
+          </div>
+          <p class="page-head__note" data-i18n="eco.note">how much exactly? let’s count ↓</p>
+        </div>
+        <hr class="page-head__rule" />
+      </div>
+    </header>
+
+    <!-- ==================== ЖИВОЙ СЧЁТЧИК ==================== -->
+    <section class="section section--tight-top">
+      <div class="container">
+        <div class="live">
+          <p class="kicker live__kicker" data-i18n="eco.live.kicker">live · France</p>
+          <p class="live__lead" data-i18n="eco.live.lead">Since you opened this page, France has thrown away</p>
+          <p class="live__number"><span id="eco-live">0</span> <span class="live__unit" data-i18n="eco.r.kg">kg</span></p>
+          <p class="live__sub"><span data-i18n="eco.live.sub">of household rubbish. As heavy as</span> <b id="eco-live-baguettes">0</b> <span data-i18n="eco.live.baguettes">baguettes.</span></p>
+          <p class="live__note" data-i18n="eco.live.note">France collects about 41 million tonnes of household waste a year (2021) — roughly 1.3 tonnes every second. Every year, that is about 4,000 Eiffel Towers of rubbish.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ЧЕК ==================== -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-number" data-i18n="eco.receipt.no">§ 08.1 — the receipt</span>
+            <h2 data-i18n="eco.receipt.h">one person, one year <span class="pos">phr.</span></h2>
+          </div>
+        </div>
+
+        <div class="bill">
+          <div class="bill__text">
+            <p class="bill__intro" data-i18n="eco.receipt.intro">This is the average rubbish bill of one person in France. Choose a period and watch it grow.</p>
+            <div class="periods" id="eco-periods" role="group" aria-label="Period" data-i18n-aria="eco.periods.aria">
+              <button type="button" data-period="day" aria-pressed="false" data-i18n="eco.period.day">a day</button>
+              <button type="button" data-period="week" aria-pressed="false" data-i18n="eco.period.week">a week</button>
+              <button type="button" data-period="year" class="active" aria-pressed="true" data-i18n="eco.period.year">a year</button>
+              <button type="button" data-period="life" aria-pressed="false" data-i18n="eco.period.life">a lifetime</button>
+            </div>
+            <p class="bill__compare" data-i18n="eco.receipt.compare">in baguettes of 250 g:</p>
+            <div class="baguettes" id="eco-baguettes" aria-hidden="true"></div>
+          </div>
+
+          <!-- Чек: строки заполняются из ecology.js -->
+          <div class="receipt receipt--bill" id="eco-receipt" aria-live="polite">
+            <p class="receipt__title">Garbage of Paris</p>
+            <p class="receipt__sub"><span data-i18n="eco.r.sub">rubbish bill · 1 person ·</span> <span id="eco-receipt-period"></span></p>
+            <hr class="receipt__rule" />
+            <div id="eco-receipt-lines"></div>
+            <hr class="receipt__rule" />
+            <p class="receipt__row receipt__total"><span data-i18n="eco.r.total">total thrown away</span><b id="eco-receipt-total"></b></p>
+            <p class="receipt__baguettes" id="eco-receipt-baguettes"></p>
+            <p class="receipt__row"><span data-i18n="eco.r.paidby">paid by</span><b data-i18n="eco.r.planet">the planet</b></p>
+            <p class="receipt__thanks" data-i18n="eco.r.thanks">no refunds · no returns · no planet B</p>
+            <span class="receipt__stamp receipt__stamp--unpaid" aria-hidden="true" data-i18n="eco.r.stamp">unpaid!</span>
+          </div>
+        </div>
+        <p class="bill__sources" data-i18n="eco.receipt.src">Sources: ADEME / Insee (household waste, 2021), ADEME (food waste at home, 2016), Refashion (clothes, 2023), Global E-waste Monitor 2024 (world average, 2022 data).</p>
+      </div>
+    </section>
+
+    <!-- ==================== ВИКТОРИНА ==================== -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-number" data-i18n="eco.quiz.no">§ 08.2 — guess!</span>
+            <h2 data-i18n="eco.quiz.h">guess the number <span class="pos">v. phr.</span></h2>
+          </div>
+          <p class="quiz-score" id="eco-quiz-score" aria-live="polite"></p>
+        </div>
+        <p class="quiz-intro" data-i18n="eco.quiz.intro">Ten questions about how much we buy and throw away. Pick an answer — the card turns over and tells the real story.</p>
+        <!-- Карточки строятся из ecology.js -->
+        <div class="quiz-grid" id="eco-quiz"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ПЯТЬ R ==================== -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-number" data-i18n="eco.r5.no">§ 08.3 — what can we do?</span>
+            <h2 data-i18n="eco.r5.h">the five R’s <span class="pos">n. pl.</span></h2>
+          </div>
+        </div>
+        <div class="promises">
+          <div>
+            <p class="promises__intro" data-i18n="eco.r5.intro">The easiest rubbish to deal with is the one that never exists. Tick what you promise to try — your list stays in this browser.</p>
+            <p class="promises__count" id="eco-promise-count" aria-live="polite"></p>
+            <p class="promises__stamp" id="eco-promise-stamp" hidden data-i18n="eco.r5.stamp">promise<br>made!</p>
+          </div>
+          <ol class="promise-list" id="eco-promises">
+            <li><label><input type="checkbox" value="refuse" /><span class="promise__box" aria-hidden="true"></span>
+              <span><b data-i18n="eco.r5.refuse">refuse</b> <span data-i18n="eco.r5.refuse.t">— say no to freebies, flyers and plastic bags. In France you can put a “Stop Pub” sticker on your letterbox.</span></span></label></li>
+            <li><label><input type="checkbox" value="reduce" /><span class="promise__box" aria-hidden="true"></span>
+              <span><b data-i18n="eco.r5.reduce">reduce</b> <span data-i18n="eco.r5.reduce.t">— buy less and buy loose (“en vrac”). Bring your own bag, bottle and box.</span></span></label></li>
+            <li><label><input type="checkbox" value="reuse" /><span class="promise__box" aria-hidden="true"></span>
+              <span><b data-i18n="eco.r5.reuse">reuse</b> <span data-i18n="eco.r5.reuse.t">— repair, swap, borrow, buy second-hand. Paris has “ressourceries”: shops that give old things a new life.</span></span></label></li>
+            <li><label><input type="checkbox" value="recycle" /><span class="promise__box" aria-hidden="true"></span>
+              <span><b data-i18n="eco.r5.recycle">recycle</b> <span data-i18n="eco.r5.recycle.t">— packaging and paper in the yellow-lid bin, glass in the glass bins. Every bottle can become a new bottle.</span></span></label></li>
+            <li><label><input type="checkbox" value="rot" /><span class="promise__box" aria-hidden="true"></span>
+              <span><b data-i18n="eco.r5.rot">rot</b> <span data-i18n="eco.r5.rot.t">— food scraps go to the brown bin or a compost, not to the incinerator.</span></span></label></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ТЕКСТ ДЛЯ ВЫСТАВКИ ==================== -->
+    <!--
+      ЧЕРНОВИК ТЕКСТА О ПРОЕКТЕ (statement) — поправь под себя.
+      Французский и русский варианты — в assets/js/i18n.js (ключи eco.stmt.*).
+    -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="statement">
+          <span class="section-number" data-i18n="eco.stmt.no">§ 08.4 — statement</span>
+          <h2 data-i18n="eco.stmt.h">why look at rubbish? <span class="pos">phr.</span></h2>
+          <p class="statement__lead" data-i18n="eco.stmt.p1">Garbage of Paris started as a sociologist’s habit of looking down. But every photograph in this archive is also a line on the bill above: a sofa nobody wanted, the bottles of a Friday night, a single shoe.</p>
+          <p data-i18n="eco.stmt.p2">The streets of Paris show what we consume — and how quickly we let it go. These pictures don’t lecture anyone. They ask you to look at what we would rather not see, because looking is the first step to throwing away less.</p>
+          <p class="margin-note" data-i18n="eco.stmt.note">the private made public — and the bill made visible</p>
+          <div class="actions mt-md">
+            <a href="gallery.html" class="btn btn--ink" data-i18n="eco.stmt.gallery">see the photographs →</a>
+            <a href="curious.html" class="hand-link" data-i18n="eco.stmt.curious">dig in the bin of history</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ИСТОЧНИКИ ==================== -->
+    <section class="section" style="padding-top: 0; padding-bottom: 0;">
+      <div class="container">
+        <div class="sources">
+          <p class="kicker" data-i18n="eco.src.kicker">where these numbers come from</p>
+          <ul class="sources__list">
+            <li>ADEME / Insee — <a href="https://www.insee.fr/fr/statistiques/fichier/8574484/IP2055.pdf" target="_blank" rel="noopener" data-i18n="eco.src.ademe">household and similar waste in France, 2021</a></li>
+            <li>ADEME — <a href="https://agirpourlatransition.ademe.fr/particuliers/reduire-dechets/eviter-gaspillage/reduire-gaspillage-alimentaire" target="_blank" rel="noopener" data-i18n="eco.src.food">food waste at home</a></li>
+            <li>Ville de Paris — <a href="https://www.paris.fr/pages/que-deviennent-les-dechets-non-tries-36100" target="_blank" rel="noopener" data-i18n="eco.src.paris">what happens to unsorted waste (2024)</a>, <a href="https://www.paris.fr/pages/mieux-trier-le-verre-pour-mieux-le-recycler-24757" target="_blank" rel="noopener" data-i18n="eco.src.glass">glass</a>, <a href="https://www.paris.fr/pages/paris-lance-son-plan-megots-30931" target="_blank" rel="noopener" data-i18n="eco.src.butts">cigarette butts</a></li>
+            <li>UNEP — <a href="https://www.unep.org/resources/global-waste-management-outlook-2024" target="_blank" rel="noopener">Global Waste Management Outlook 2024</a>, <a href="https://www.unep.org/resources/publication/unep-food-waste-index-report-2024" target="_blank" rel="noopener">Food Waste Index Report 2024</a></li>
+            <li>OECD — <a href="https://www.oecd.org/en/about/news/press-releases/2022/02/plastic-pollution-is-growing-relentlessly-as-waste-management-and-recycling-fall-short.html" target="_blank" rel="noopener">Global Plastics Outlook 2022</a></li>
+            <li>ITU / UNITAR — <a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx" target="_blank" rel="noopener">Global E-waste Monitor 2024</a></li>
+            <li>Citeo — <span data-i18n="eco.src.citeo">recycling of household packaging, 2023</span> · Refashion — <a href="https://refashion.fr/pro/sites/default/files/fichiers/refashion_barom%C3%A8tre_ventes_2024_vdef.pdf" target="_blank" rel="noopener" data-i18n="eco.src.refashion">clothing sales barometer</a></li>
+            <li>Global Footprint Network — <a href="https://overshoot.footprintnetwork.org/" target="_blank" rel="noopener">Earth Overshoot Day</a> · SETE — <span data-i18n="eco.src.eiffel">Eiffel Tower: 10,100 tonnes</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-entry">garbage <span class="pos" data-i18n="footer.pos">n., of Paris</span></p>
+      <p class="footer-def">
+        <span class="struck" data-i18n="footer.struck">Things nobody wants.</span>
+        <span class="hand hand--blue" data-i18n="footer.hand">a visual sociology of everyday life. Paris, 2022 — still collecting.</span>
+      </p>
+      <div class="footer-inner">
+        <nav class="footer-nav" aria-label="Footer navigation" data-i18n-aria="footer.aria">
+          <a href="gallery.html" data-i18n="nav.gallery">gallery</a>
+          <a href="archive.html" data-i18n="nav.archive">archive</a>
+          <a href="visitors.html" data-i18n="nav.visitors">your finds</a>
+          <a href="curious.html" data-i18n="nav.curious">curious</a>
+          <a href="ecology.html" data-i18n="nav.ecology">ecology</a>
+          <a href="manifesto.html" data-i18n="nav.manifesto">manifesto</a>
+          <a href="about.html" data-i18n="nav.about">about</a>
+          <a href="https://www.instagram.com/garbageofparis" target="_blank" rel="noopener">instagram ↗</a>
+          <a href="https://t.me/garbageofparis" target="_blank" rel="noopener">telegram ↗</a>
+        </nav>
+        <p class="footer-copy" data-i18n="footer.copy">© Garbage of Paris. Photographs by Snezhana and close people.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-to-top" type="button" aria-label="Back to top" data-i18n-aria="top.aria" data-i18n="top">↑ up</button>
+
+  <!-- Данные и скрипты -->
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/ecology.js"></script>
+</body>
+</html>
