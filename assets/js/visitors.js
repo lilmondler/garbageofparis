@@ -23,6 +23,7 @@
   const JPEG_QUALITY = 0.85;
   const MAX_BYTES = 3 * 1024 * 1024; // столько же разрешено в хранилище
   const SIGNED_URL_TTL = 60 * 60; // ссылки на фото живут час
+  const WALL_TIMEOUT_MS = 20000;  // если стена не загрузилась за 20 с — показываем ошибку и «ещё раз»
 
   const $ = id => document.getElementById(id);
   const T = (key, vars) => (window.I18N ? I18N.t(key, vars) : key);
@@ -30,9 +31,9 @@
   const cfg = window.VISITOR_GALLERY || {};
   const client = cfg.url && cfg.key && window.supabase
     ? window.supabase.createClient(cfg.url, cfg.key, {
-        // Посетитель всегда анонимный — даже если в этом браузере
-        // владелец вошёл на backstage.html
-        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'gop-visitors' }
+        // Посетитель всегда анонимный: запросы идут сразу с публичным ключом,
+        // без входа и без блокировок сессии (в Safari они иногда подвисали)
+        accessToken: async () => cfg.key
       })
     : null;
 
@@ -203,33 +204,17 @@
      2. СТЕНА ОДОБРЕННЫХ ФОТО
      ============================================================ */
 
+  function withTimeout(promise, ms) {
+    let timer;
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('timeout')), ms); })
+    ]).finally(() => clearTimeout(timer));
+  }
+
   async function loadWall() {
     try {
-      const res = await client.from(TABLE)
-        .select('id, created_at, path, name, location, caption')
-        .eq('status', 'approved')
-        .order('created_at', { ascending: false })
-        .limit(300);
-      if (res.error) throw res.error;
-      const rows = res.data || [];
-
-      let urls = {};
-      if (rows.length) {
-        const signed = await client.storage.from(BUCKET).createSignedUrls(rows.map(r => r.path), SIGNED_URL_TTL);
-        if (signed.error) throw signed.error;
-        (signed.data || []).forEach(s => { if (s.signedUrl) urls[s.path] = s.signedUrl; });
-      }
-
-      // Номер находки: № 1 — самая первая присланная фотография
-      wall = rows.filter(r => urls[r.path]).map((r, i, list) => ({
-        image: urls[r.path],
-        title: r.caption || '',
-        name: r.name || '',
-        location: r.location || '',
-        date: String(r.created_at || '').slice(0, 10),
-        alt: r.caption || '',
-        _no: list.length - i
-      }));
+      wall = await withTimeout(fetchWall(), WALL_TIMEOUT_MS);
       wallError = false;
     } catch (err) {
       console.error('visitors: wall failed', err);
@@ -237,6 +222,35 @@
       wallError = true;
     }
     renderWall();
+  }
+
+  // Одобренные фото с подписанными ссылками на файлы
+  async function fetchWall() {
+    const res = await client.from(TABLE)
+      .select('id, created_at, path, name, location, caption')
+      .eq('status', 'approved')
+      .order('created_at', { ascending: false })
+      .limit(300);
+    if (res.error) throw res.error;
+    const rows = res.data || [];
+
+    let urls = {};
+    if (rows.length) {
+      const signed = await client.storage.from(BUCKET).createSignedUrls(rows.map(r => r.path), SIGNED_URL_TTL);
+      if (signed.error) throw signed.error;
+      (signed.data || []).forEach(s => { if (s.signedUrl) urls[s.path] = s.signedUrl; });
+    }
+
+    // Номер находки: № 1 — самая первая присланная фотография
+    return rows.filter(r => urls[r.path]).map((r, i, list) => ({
+      image: urls[r.path],
+      title: r.caption || '',
+      name: r.name || '',
+      location: r.location || '',
+      date: String(r.created_at || '').slice(0, 10),
+      alt: r.caption || '',
+      _no: list.length - i
+    }));
   }
 
   function cardHTML(p, i) {
@@ -273,8 +287,14 @@
       return;
     }
     if (wallError) {
-      grid.innerHTML = `<p class="gallery-empty">${esc(T('vis.err.wall'))}</p>`;
+      grid.innerHTML = `<p class="gallery-empty">${esc(T('vis.err.wall'))}<br><button type="button" class="hand-link" id="v-retry">${esc(T('vis.retry'))}</button></p>`;
       status.textContent = '';
+      $('v-retry').addEventListener('click', () => {
+        wall = null;
+        wallError = false;
+        renderWall();
+        loadWall();
+      });
       return;
     }
     status.textContent = wall.length ? T('finds', { n: wall.length }) : '';
