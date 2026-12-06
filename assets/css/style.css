@@ -361,7 +361,7 @@ p + p { margin-top: 1em; }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(0.9rem, 2.4vw, 2rem);
+  gap: clamp(0.8rem, 1.2vw, 1.4rem);
 }
 
 .nav-links a {
@@ -1673,9 +1673,10 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
    18. МЕДИАЗАПРОСЫ
    ============================================================ */
 
-/* Меню прячется под кнопку «menu» уже на планшетах:
-   рядом с переключателем языка (и на fr/ru) пункты меню в одну строку не помещаются */
-@media (max-width: 1024px) {
+/* Меню прячется под кнопку «menu» на экранах уже 1200 px:
+   девять пунктов рядом с переключателем языка (на fr/ru слова длиннее)
+   в одну строку помещаются только на широком экране */
+@media (max-width: 1199px) {
   .nav-toggle { display: block; order: 3; }
 
   .lang-switch { margin-left: auto; border-left: 0; padding-left: 0; }
@@ -1708,11 +1709,11 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   .nav-links a { font-size: 2.6rem; }
 }
 
-/* Небольшие ноутбуки: семь пунктов меню и языки в одну строку (на fr/ru слова длиннее) */
-@media (min-width: 1025px) and (max-width: 1240px) {
-  .nav { gap: 1.2rem; }
-  .nav-links { gap: 0.95rem; }
-  .nav-links a { font-size: 1.32rem; }
+/* Широкие экраны: девять пунктов меню и языки в одну строку (на fr/ru слова длиннее) */
+@media (min-width: 1200px) {
+  .nav { gap: 1rem; }
+  .nav-links { gap: 0.8rem; }
+  .nav-links a { font-size: 1.28rem; }
   .lang-switch { padding-left: 0.8rem; }
   .lang-switch button { font-size: 1.35rem; padding-left: 0.35rem; padding-right: 0.35rem; }
 }
