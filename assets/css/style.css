@@ -1870,6 +1870,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   grid-template-areas:
     "kicker kicker"
+    "word   live"
     "word   text"
     "word   link";
   gap: 0.6rem clamp(1.5rem, 5vw, 4rem);
@@ -1901,6 +1902,55 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 
 .eco-teaser__word .pos { color: #a9a294; font-size: 0.32em; letter-spacing: 0; }
 
+/* живой счётчик в плашке (считает initLiveWaste в main.js) */
+.eco-teaser__live {
+  grid-area: live;
+  display: flex;
+  flex-direction: column;
+}
+
+.eco-teaser__lead {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.1;
+  color: #e5513f;
+}
+
+.eco-teaser__lead::before {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: #e5513f;
+  vertical-align: 0.08em;
+  animation: eco-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes eco-blink {
+  50% { opacity: 0.2; }
+}
+
+.eco-teaser__number {
+  font-weight: 900;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--paper);
+}
+
+.eco-teaser__unit {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 0.45em;
+  letter-spacing: 0;
+  color: #9bb0f0;
+}
+
 .eco-teaser__text {
   grid-area: text;
   font-size: var(--text-md);
@@ -1922,6 +1972,6 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 @media (max-width: 768px) {
   .eco-teaser {
     grid-template-columns: 1fr;
-    grid-template-areas: "kicker" "word" "text" "link";
+    grid-template-areas: "kicker" "word" "live" "text" "link";
   }
 }

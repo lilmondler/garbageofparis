@@ -606,10 +606,54 @@ function initLangChange() {
    не ломает остальные.
    ============================================================ */
 
+/* ============================================================
+   ЖИВОЙ СЧЁТЧИК МУСОРА (главная и ecology.html)
+   ============================================================
+   Любой элемент с data-live-waste показывает, сколько килограммов
+   бытовых отходов Франция выбросила с момента открытия страницы;
+   data-live-baguettes — то же в багетах по 250 г.
+   Франция собирает ~41 млн тонн бытовых отходов в год (ADEME / Insee, 2021).
+   ============================================================ */
+
+const LIVE_WASTE_KG_PER_SECOND = 41e9 / (365.25 * 24 * 3600);
+
+function initLiveWaste() {
+  const kgEls = [...document.querySelectorAll('[data-live-waste]')];
+  const bagEls = [...document.querySelectorAll('[data-live-baguettes]')];
+  if (!kgEls.length && !bagEls.length) return;
+
+  const format = n => {
+    const lang = window.I18N ? I18N.lang : 'en';
+    try { return new Intl.NumberFormat(lang, { maximumFractionDigits: 0 }).format(n); }
+    catch (e) { return String(n); }
+  };
+  const start = performance.now();
+  let last = -1;
+
+  function tick(now) {
+    const kg = Math.floor(((now - start) / 1000) * LIVE_WASTE_KG_PER_SECOND);
+    if (kg !== last) {
+      last = kg;
+      kgEls.forEach(el => { el.textContent = format(kg); });
+      bagEls.forEach(el => { el.textContent = format(Math.floor(kg / 0.25)); });
+    }
+  }
+
+  tick(performance.now());
+  if (prefersReducedMotion()) {
+    setInterval(() => tick(performance.now()), 1000);
+  } else {
+    (function loop(now) { tick(now); requestAnimationFrame(loop); })(performance.now());
+  }
+  // при смене языка — сразу переформатировать числа (пробелы, запятые)
+  document.addEventListener('gop:langchange', () => { last = -1; tick(performance.now()); });
+}
+
+
 document.addEventListener('DOMContentLoaded', function () {
   [
     initSplash, createLightbox, initMobileMenu, initGallery, initArchive,
-    initLatest, initStats, initBackToTop, initLangChange
+    initLatest, initStats, initBackToTop, initLangChange, initLiveWaste
   ].forEach(fn => {
     try { fn(); } catch (err) { console.error(fn.name, err); }
   });

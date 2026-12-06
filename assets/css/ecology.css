@@ -561,3 +561,42 @@
   .quiz-card { min-height: 470px; }
   .baguette-icon { width: 48px; height: 48px; }
 }
+
+
+/* ---------- буква R в «пяти R» ---------- */
+
+.promises__origin {
+  margin-bottom: 1rem;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--blue);
+  transform: rotate(-1deg);
+}
+
+.promises__origin .r,
+.promise-list .r {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  color: var(--red);
+}
+
+.promise-list .promise__word .r {
+  font-size: 1.15em;
+  text-transform: uppercase;
+}
+
+/* английское слово рядом с русским переводом */
+.promise__en {
+  margin-left: 0.3em;
+  font-family: var(--font-type);
+  font-weight: 700;
+  font-size: 0.5em;
+  letter-spacing: 0.02em;
+  color: var(--grey);
+  vertical-align: 0.25em;
+  white-space: nowrap;
+}
+
+.promise__en .r { font-size: 1.2em; }
