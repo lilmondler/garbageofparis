@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="exh.title">Exhibitions — Garbage of Paris</title>
+  <meta name="description" data-i18n-content="exh.desc" content="A proposal for a photography exhibition in Paris: Garbage of Paris — Ce que la ville ne veut pas voir. For independent cultural spaces, galleries, associative cafés, universities and libraries." />
+  <meta name="theme-color" content="#f5f1e9" />
+
+  <!-- Превью ссылки в соцсетях и мессенджерах -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Garbage of Paris" />
+  <meta property="og:title" content="Exhibitions — Garbage of Paris" />
+  <meta property="og:description" content="A proposal for a photography exhibition in Paris: Garbage of Paris — Ce que la ville ne veut pas voir. For independent cultural spaces, galleries, associative cafés, universities and libraries." />
+  <meta property="og:image" content="https://garbageofparis.fr/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+  <!-- Шрифты: Literata (заголовки и текст) + Caveat (рукописные пометки) + Courier Prime (бирки).
+       Файлы лежат в assets/fonts — без Google Fonts. -->
+  <link rel="preload" href="assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/exhibitions.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <!-- ==================== ШАПКА ==================== -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation" data-i18n-aria="nav.aria">
+      <a href="index.html" class="nav-logo" aria-label="Garbage of Paris — home" data-i18n-aria="nav.logo">
+        <span class="nav-logo__word">garbage</span>
+        <span class="nav-logo__note">of Paris</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" data-i18n-aria="menu.open">
+        <span class="nav-toggle__open" data-i18n="nav.menu">menu</span><span class="nav-toggle__close" data-i18n="nav.close">close ×</span>
+      </button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html" data-i18n="nav.home">home</a></li>
+        <li><a href="gallery.html" data-i18n="nav.gallery">gallery</a></li>
+        <li><a href="archive.html" data-i18n="nav.archive">archive</a></li>
+        <li><a href="visitors.html" data-i18n="nav.visitors">your finds</a></li>
+        <li><a href="curious.html" data-i18n="nav.curious">curious</a></li>
+        <li><a href="ecology.html" data-i18n="nav.ecology">ecology</a></li>
+        <li><a href="exhibitions.html" aria-current="page" data-i18n="nav.exhibitions">exhibitions</a></li>
+        <li><a href="manifesto.html" data-i18n="nav.manifesto">manifesto</a></li>
+        <li><a href="about.html" data-i18n="nav.about">about</a></li>
+      </ul>
+      <!-- Переключатель языка (переводы — в assets/js/i18n.js) -->
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.aria" hidden>
+        <button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="true">en</button>
+        <button type="button" data-set-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">fr</button>
+        <button type="button" data-set-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">ru</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!--
+      СТРАНИЦА ДЛЯ ПЛОЩАДОК И КУРАТОРОВ.
+      Английский текст — здесь, французский и русский — в assets/js/i18n.js (ключи exh.*).
+      Подборка фото: атрибут data-curated (имена файлов из assets/img/gallery/,
+      через запятую) — поменяй файлы, и подборка изменится.
+      Условия выставки здесь нарочно не фиксируются: всё обсуждается с каждой площадкой.
+    -->
+
+    <!-- ==================== ЗАГОЛОВОК ==================== -->
+    <header class="page-head">
+      <div class="container">
+        <div class="page-head__grid">
+          <div>
+            <p class="kicker" data-i18n="exh.kicker">§ 09 · for venues and curators</p>
+            <h1 data-i18n="exh.h1">exhibitions <span class="pos">n. pl.</span></h1>
+            <p class="page-head__def"><b>1.</b><span data-i18n="exh.def">A proposal for a photography exhibition in Paris.</span></p>
+          </div>
+          <p class="page-head__note" data-i18n="exh.note">a proposal, not a price list ↓</p>
+        </div>
+        <hr class="page-head__rule" />
+      </div>
+    </header>
+
+    <!-- ==================== РАБОЧЕЕ НАЗВАНИЕ + ФОТО ==================== -->
+    <section class="section section--tight-top">
+      <div class="container">
+        <div class="exh-hero">
+          <div class="exh-hero__text">
+            <p class="exh-hero__label" data-i18n="exh.working">working title</p>
+            <h2 class="exh-hero__title" lang="fr">Garbage of Paris —<br>Ce que la ville ne veut pas voir</h2>
+            <p class="exh-hero__translation" data-i18n="exh.translation">What the city does not want to see</p>
+            <blockquote class="exh-epigraph">
+              <p data-i18n="exh.epigraph">“I introduce into polished reality a fragment of the real — of that which people are taught to hide and avoid.”</p>
+              <footer><a href="manifesto.html" class="hand-link" data-i18n="exh.epigraph.src">from the manifesto →</a></footer>
+            </blockquote>
+          </div>
+
+          <!-- ФОТО ВЫСТАВКИ: поменяй src и alt, чтобы выбрать другое -->
+          <div class="exh-hero__photo">
+            <figure class="polaroid polaroid--hero polaroid--right" style="--tilt: -2deg">
+              <span class="polaroid__photo">
+                <img src="assets/img/gallery/2026-10-18_decay-2.jpg"
+                     alt="Burnt metal debris and a damaged rental bike in a street of luxury shops, while passers-by walk past carrying shopping bags"
+                     width="1230" height="994" fetchpriority="high" />
+              </span>
+              <figcaption class="polaroid__note">Decay 2 · 18.10.2026</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ИДЕЯ ==================== -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="exh-idea">
+          <div>
+            <span class="section-number" data-i18n="exh.idea.no">§ 09.1 — the idea</span>
+            <h2 data-i18n="exh.idea.h">the idea <span class="pos">n.</span></h2>
+          </div>
+          <div class="exh-idea__text">
+            <p class="exh-idea__lead" data-i18n="exh.idea.p1">Garbage of Paris is an independent photography project I have been working on since 2022. It sits between visual sociology, urban ethnography and contemporary art — without settling into any of them.</p>
+            <p data-i18n="exh.idea.p2">The photographs record what is left on the streets of Paris: bags and bins, furniture, food, signs, single shoes. Every image has a date and a place. Together they make an archive of everyday life, seen from its back side.</p>
+            <p data-i18n="exh.idea.p3">The exhibition looks at how we decide what is beautiful and what is disgusting, where private life ends and public space begins, what we still see and what we have learned not to notice, what keeps its value and what loses it.</p>
+            <p data-i18n="exh.idea.p4">It is not an ecological campaign. Waste matters for the planet, and the website has a page about that — but the first aim here is simpler: to change the way we look at ordinary streets, and to ask what the city stops seeing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ПОДБОРКА ==================== -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-number" data-i18n="exh.sel.no">§ 09.2 — a selection</span>
+            <h2 data-i18n="exh.sel.h">a first selection <span class="pos">n.</span></h2>
+          </div>
+          <a href="gallery.html" class="hand-link" data-i18n="exh.sel.all">the whole archive →</a>
+        </div>
+        <p class="exh-intro" data-i18n="exh.sel.intro">Nine photographs from the archive, in three themes. This is a starting point, not a final hang: the selection can change with the place.</p>
+
+        <div class="chapter">
+          <div class="chapter__head">
+            <p class="chapter__no">I</p>
+            <h3 class="chapter__title" data-i18n="exh.ch1.h">private, outside</h3>
+            <p class="chapter__text" data-i18n="exh.ch1.t">Mattresses, chairs, bread, shoes: things from inside our homes that end up on the pavement, still carrying traces of the people who used them.</p>
+          </div>
+          <div class="chapter__photos" data-curated="2026-07-13_sleeping-area.jpg,2026-08-15_red-chair.jpg,photo_2024-08-04_18-39-15.jpg"></div>
+        </div>
+
+        <div class="chapter">
+          <div class="chapter__head">
+            <p class="chapter__no">II</p>
+            <h3 class="chapter__title" data-i18n="exh.ch2.h">beautiful / disgusting</h3>
+            <p class="chapter__text" data-i18n="exh.ch2.t">A red umbrella, striped popcorn boxes, crates stacked like a wall. Rubbish can be composed, colourful, almost elegant. Where exactly does disgust begin?</p>
+          </div>
+          <div class="chapter__photos" data-curated="photo_2025-10-13_10-51-22.jpg,photo_2026-04-06_19-26-28.jpg,2026-09-15_ecole-des-francs-bourgeois.jpg"></div>
+        </div>
+
+        <div class="chapter">
+          <div class="chapter__head">
+            <p class="chapter__no">III</p>
+            <h3 class="chapter__title" data-i18n="exh.ch3.h">what we no longer see</h3>
+            <p class="chapter__text" data-i18n="exh.ch3.t">People walk past, check their phones, carry their shopping. The rubbish is in plain sight — and almost invisible.</p>
+          </div>
+          <div class="chapter__photos" data-curated="photo_2024-06-20_00-28-22.jpg,2026-10-18_decay.jpg,2026-04-18_basics.jpg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ФОРМАТЫ ==================== -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-number" data-i18n="exh.fmt.no">§ 09.3 — formats</span>
+            <h2 data-i18n="exh.fmt.h">possible formats <span class="pos">n. pl.</span></h2>
+          </div>
+        </div>
+        <div class="exh-formats">
+          <p class="exh-intro" data-i18n="exh.fmt.intro">Everything below is open to discussion and will be adapted to each place. Nothing is fixed in advance.</p>
+          <div class="fiche">
+            <p class="fiche__head"><span data-i18n="exh.fmt.fiche">exhibition sheet</span><span>GOP-EXH</span></p>
+            <ul class="fiche__list">
+              <li data-i18n="exh.fmt.1">a temporary exhibition of photographs from the Garbage of Paris archive;</li>
+              <li data-i18n="exh.fmt.2">free entrance for visitors;</li>
+              <li data-i18n="exh.fmt.3">preferably a non-commercial collaboration, without a rental fee for the space;</li>
+              <li data-i18n="exh.fmt.4">the number of photographs, their size, the length of the show and the way they are hung can be adapted to each space;</li>
+              <li data-i18n="exh.fmt.5">open to cultural, artistic, educational and associative organisations.</li>
+            </ul>
+            <p class="fiche__extra" data-i18n="exh.fmt.extra">possibly: for libraries, schools and families, the website’s interactive pages — a history of rubbish and its ecological “bill” — can accompany the visit.</p>
+            <span class="fiche__stamp" aria-hidden="true" data-i18n="exh.fmt.stamp">to be discussed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ПРИГЛАШЕНИЕ И КОНТАКТ ==================== -->
+    <section class="section" style="padding-top: 0; padding-bottom: 0;">
+      <div class="container">
+        <div class="exh-invite">
+          <div>
+            <span class="section-number" data-i18n="exh.inv.no">§ 09.4 — an invitation</span>
+            <h2 data-i18n="exh.inv.h">an invitation <span class="pos">n.</span></h2>
+            <p class="exh-invite__lead" data-i18n="exh.inv.p1">I am looking for places in Paris that would like to show this work: independent cultural spaces, associative cafés, galleries, universities, libraries and médiathèques.</p>
+            <p data-i18n="exh.inv.p2">If your walls, corridors or windows could host a few bins for a while, I would be glad to hear from you.</p>
+          </div>
+
+          <!--
+            КОНТАКТ. Сейчас — только Instagram и Telegram, как в остальных разделах сайта.
+            Чтобы добавить почту, раскомментируй строку с mailto ниже и впиши адрес.
+          -->
+          <div class="exh-contact" id="contact">
+            <p class="kicker" data-i18n="exh.contact.kicker">contact</p>
+            <p class="exh-contact__text" data-i18n="exh.contact.text">The quickest way to reach me is a message on Instagram or Telegram. Tell me a little about your place and its walls — we will see together what is possible.</p>
+            <div class="actions">
+              <a href="https://www.instagram.com/garbageofparis" class="btn btn--ink" target="_blank" rel="noopener">instagram ↗</a>
+              <a href="https://t.me/garbageofparis" class="btn" target="_blank" rel="noopener">telegram ↗</a>
+              <!-- <a href="mailto:ADRESSE@EXEMPLE.FR" class="btn">e-mail ↗</a> -->
+            </div>
+            <p class="exh-contact__credit" data-i18n="exh.contact.credit">Photographs: Snezhana and close people.</p>
+            <p class="signature">Snezhana</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-entry">garbage <span class="pos" data-i18n="footer.pos">n., of Paris</span></p>
+      <p class="footer-def">
+        <span class="struck" data-i18n="footer.struck">Things nobody wants.</span>
+        <span class="hand hand--blue" data-i18n="footer.hand">a visual sociology of everyday life. Paris, 2022 — still collecting.</span>
+      </p>
+      <div class="footer-inner">
+        <nav class="footer-nav" aria-label="Footer navigation" data-i18n-aria="footer.aria">
+          <a href="gallery.html" data-i18n="nav.gallery">gallery</a>
+          <a href="archive.html" data-i18n="nav.archive">archive</a>
+          <a href="visitors.html" data-i18n="nav.visitors">your finds</a>
+          <a href="curious.html" data-i18n="nav.curious">curious</a>
+          <a href="ecology.html" data-i18n="nav.ecology">ecology</a>
+          <a href="exhibitions.html" data-i18n="nav.exhibitions">exhibitions</a>
+          <a href="manifesto.html" data-i18n="nav.manifesto">manifesto</a>
+          <a href="about.html" data-i18n="nav.about">about</a>
+          <a href="https://www.instagram.com/garbageofparis" target="_blank" rel="noopener">instagram ↗</a>
+          <a href="https://t.me/garbageofparis" target="_blank" rel="noopener">telegram ↗</a>
+        </nav>
+        <p class="footer-copy" data-i18n="footer.copy">© Garbage of Paris. Photographs by Snezhana and close people.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-to-top" type="button" aria-label="Back to top" data-i18n-aria="top.aria" data-i18n="top">↑ up</button>
+
+  <!-- Данные и скрипты -->
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/exhibitions.js"></script>
+</body>
+</html>

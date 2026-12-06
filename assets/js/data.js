@@ -38,7 +38,7 @@ const photos = [
     location: "Châtelet Les Halles",
     category: "traces",
     caption: "",
-    alt: ""
+    alt: "A heap of broken furniture, rubbish bags and two red fire extinguishers in front of an Art Nouveau metro entrance, under fashion advertisements"
   },
   {
     title: "Decay 2",
@@ -47,7 +47,7 @@ const photos = [
     location: "1e arrondissement",
     category: "streets",
     caption: "",
-    alt: ""
+    alt: "Burnt metal debris and a damaged rental bike in a street of luxury shops, while passers-by walk past carrying shopping bags"
   },
   {
     title: "Ecole des Francs Bourgeois",
@@ -56,7 +56,7 @@ const photos = [
     location: "Paris",
     category: "streets",
     caption: "",
-    alt: ""
+    alt: "Dozens of empty fruit and vegetable crates stacked against the stone façade of the École des Francs Bourgeois, under a sign dated 1843"
   },
   {
     title: "Red chair",
@@ -65,7 +65,7 @@ const photos = [
     location: "Paris",
     category: "objects",
     caption: "",
-    alt: ""
+    alt: "A worn red vinyl chair holding a glass, pots and a tin, left against a brick wall at night"
   },
   {
     title: "Sleeping area",
@@ -74,7 +74,7 @@ const photos = [
     location: "20e arrondissement",
     category: "objects",
     caption: "",
-    alt: ""
+    alt: "Mattresses and pieces of a bed frame left on the pavement by a parking meter; one mattress is spray-painted with a message naming Aldous Huxley and Orwell"
   },
   {
     title: "Basics",
@@ -83,7 +83,7 @@ const photos = [
     location: "1e arrondissement",
     category: "bins",
     caption: "",
-    alt: ""
+    alt: "An overflowing street bin piled with coffee cups, fast-food cups, bottles and cans, a bag of rubbish beside it"
   },
   {
     title: "J'adore le cinéma!",
