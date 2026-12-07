@@ -127,7 +127,7 @@ function initMobileMenu() {
       toggle.focus();
     }
   });
-  onMediaChange('(min-width: 1200px)', e => { if (e.matches) setOpen(false); });
+  onMediaChange('(min-width: 901px)', e => { if (e.matches) setOpen(false); });
 }
 
 
