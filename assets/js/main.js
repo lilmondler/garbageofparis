@@ -81,7 +81,7 @@ function photoNo(p) {
 // Наклон и скотч для полароидов — «случайные», но одинаковые при каждой загрузке
 const TILTS = [-2.2, 1.6, -0.8, 2.4, -1.6, 0.9, -2.6, 1.2];
 function tiltOf(i) { return TILTS[i % TILTS.length]; }
-function tapeOf(i) { return ['left', 'center', 'right'][(i * 7 + 1) % 3]; }
+function tapeOf(i) { return i % 5 === 3 ? 'clip' : ['left', 'center', 'right'][(i * 7 + 1) % 3]; }
 
 function safeSession(action, key, value) {
   try {
