@@ -37,7 +37,8 @@
   color-scheme: light;
 
   /* Цвета */
-  --paper:     #f5f1e9;   /* бумага */
+  --paper:     #f7f4ee;   /* бумага */
+  --w-black:   780;       /* «чёрный» вес заголовков — легче, чем 900 */
   --paper-2:   #ebe5d8;   /* подложка, пустое фото */
   --card:      #fdfcf7;   /* рамка полароида, карточки */
   --ink:       #1c1b18;   /* почти-чёрный */
@@ -47,7 +48,7 @@
   --blue:      #233f8f;   /* синяя ручка/маркер */
   --red:       #cf3b2c;   /* красная ручка */
   --tape:      rgba(231, 220, 182, 0.86);
-  --shadow:    0 1px 2px rgba(40, 30, 10, 0.08), 0 18px 30px -16px rgba(40, 30, 10, 0.38);
+  --shadow:    0 1px 1px rgba(40, 30, 10, 0.05), 0 12px 24px -16px rgba(40, 30, 10, 0.3);
 
   /* Шрифты */
   --font-serif: 'Literata', Georgia, 'Times New Roman', serif;
@@ -184,7 +185,7 @@ button {
 
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
-  font-weight: 900;
+  font-weight: var(--w-black);
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
@@ -339,7 +340,7 @@ p + p { margin-top: 1em; }
 }
 
 .nav-logo__word {
-  font-weight: 900;
+  font-weight: var(--w-black);
   font-size: 1.45rem;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -1301,7 +1302,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 }
 
 .dict-entry__word {
-  font-weight: 900;
+  font-weight: var(--w-black);
   font-size: clamp(1.5rem, 3vw, 2.1rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -1407,7 +1408,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 
 .manifesto-text .drop-cap::first-letter {
   font-size: 4.4em;
-  font-weight: 900;
+  font-weight: var(--w-black);
   float: left;
   line-height: 0.8;
   margin: 0.08em 0.08em 0 0;
@@ -1567,7 +1568,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 0.3em;
-  font-weight: 900;
+  font-weight: var(--w-black);
   font-size: clamp(2.6rem, 8vw, 5.5rem);
   line-height: 0.95;
   letter-spacing: -0.045em;
@@ -1844,7 +1845,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 }
 
 .splash-word {
-  font-weight: 900;
+  font-weight: var(--w-black);
   font-size: clamp(3.6rem, 19vw, 5.5rem);
   line-height: 1;
   letter-spacing: -0.045em;
@@ -1903,7 +1904,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 
 .eco-teaser__word {
   grid-area: word;
-  font-weight: 900;
+  font-weight: var(--w-black);
   font-size: clamp(2.6rem, 7vw, 5rem);
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -1943,7 +1944,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 }
 
 .eco-teaser__number {
-  font-weight: 900;
+  font-weight: var(--w-black);
   font-size: clamp(2.6rem, 6vw, 4.2rem);
   line-height: 1;
   letter-spacing: -0.04em;
@@ -2034,7 +2035,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 
 /* --- Крафтовый подвал --- */
 .site-footer {
-  --kraft: #dcc8a4;
+  --kraft: #e9dfcb;
   position: relative;
   border-top: 0;
   background-color: var(--kraft);
@@ -2050,7 +2051,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   right: 0;
   bottom: 100%;
   height: 14px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14V8l5-3 6 4 5-5 7 3 5-4 7 5 6-3 7 4 5-5 6 3 7-4 6 5 7-3 5 4 7-5 6 3 6-2 7 5 6-4 5 2v9z' fill='%23dcc8a4'/%3E%3C/svg%3E") repeat-x left bottom / 120px 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14V8l5-3 6 4 5-5 7 3 5-4 7 5 6-3 7 4 5-5 6 3 7-4 6 5 7-3 5 4 7-5 6 3 6-2 7 5 6-4 5 2v9z' fill='%23e9dfcb'/%3E%3C/svg%3E") repeat-x left bottom / 120px 14px;
   pointer-events: none;
 }
 
@@ -2079,4 +2080,95 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   padding: 0 0.35em;
   margin-left: -0.35em;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='20' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M2 11c14-3 30-4 48-3s33 1 47-2l1 8c-15 3-31 3-48 2S16 15 3 18z' fill='%23ecd27e' opacity='.8'/%3E%3C/svg%3E") no-repeat 0 85% / 100% 0.95em;
+}
+
+
+/* ============================================================
+   21. ЛЁГКАЯ БУМАГА
+   Меньше чёрного и жирного, больше бумаги: светлые листы
+   вместо тёмных плашек, ярлычки вместо чёрных кнопок,
+   тонкие линии, мягкие тени, прозрачная шапка.
+   ============================================================ */
+
+/* --- Шапка: тонкий лист кальки --- */
+.site-header {
+  background-color: rgba(247, 244, 238, 0.82);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+          backdrop-filter: blur(10px) saturate(1.1);
+  border-bottom-color: rgba(216, 208, 192, 0.7);
+}
+
+/* --- Кнопки: бумажные ярлычки --- */
+.btn {
+  border-width: 1px;
+  box-shadow: 2px 2px 0 rgba(28, 27, 24, 0.85);
+}
+.btn:hover  { box-shadow: 4px 4px 0 rgba(28, 27, 24, 0.85); }
+.btn:active { box-shadow: 1px 1px 0 rgba(28, 27, 24, 0.85); }
+
+.btn--ink {
+  background: #f1e6bd;           /* жёлтоватый ярлык, как старая этикетка */
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--red);
+}
+.btn--ink:hover { box-shadow: 4px 4px 0 var(--red); }
+
+/* --- Линия под шапкой страницы: тоньше и светлее --- */
+.page-head__rule { height: 0.45rem; opacity: 0.55; }
+
+/* --- Лист в клетку: общий вид для бывших чёрных плашек --- */
+.eco-teaser,
+.live {
+  position: relative;
+  color: var(--ink);
+  background:
+    linear-gradient(rgba(35, 63, 143, 0.075) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(35, 63, 143, 0.075) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--card);
+}
+
+/* полоска скотча сверху листа */
+.eco-teaser::before,
+.live::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 130px;
+  height: 26px;
+  background: var(--tape);
+  box-shadow: 0 1px 2px rgba(60, 50, 20, 0.1);
+  transform: translateX(-50%) rotate(-2.5deg);
+  clip-path: polygon(3% 0, 97% 4%, 100% 22%, 97% 45%, 100% 70%, 96% 100%, 2% 96%, 0 74%, 3% 50%, 0 26%);
+}
+
+.eco-teaser__kicker,
+.eco-teaser__lead { color: var(--red); }
+.eco-teaser__lead::before { background: var(--red); }
+.eco-teaser__word .pos { color: var(--grey); }
+.eco-teaser__number { color: var(--ink); }
+.eco-teaser__unit,
+.eco-teaser__link { color: var(--blue); }
+.eco-teaser__text { color: var(--ink-2); }
+
+/* --- Манифест на листе бумаги с полем, как в тетради --- */
+.manifesto-text {
+  position: relative;
+  max-width: calc(var(--text-col) + 2 * clamp(1.2rem, 5vw, 3.5rem));
+  padding: clamp(1.8rem, 5vw, 3.5rem) clamp(1.2rem, 5vw, 3.5rem) clamp(2rem, 5vw, 3.5rem) clamp(2.4rem, 6vw, 4.5rem);
+  background:
+    linear-gradient(90deg, transparent calc(clamp(2.4rem, 6vw, 4.5rem) - 1.3rem), rgba(207, 59, 44, 0.32) 0 calc(clamp(2.4rem, 6vw, 4.5rem) - 1.3rem + 1px), transparent 0),
+    var(--paper-grain),
+    var(--card);
+  /* второй лист под первым — край выглядывает снизу справа */
+  box-shadow:
+    0 1px 1px rgba(40, 30, 10, 0.05),
+    7px 8px 0 -1px #efe9dc,
+    7px 8px 1px 0 rgba(40, 30, 10, 0.1),
+    0 18px 30px -18px rgba(40, 30, 10, 0.35);
+  transform: rotate(-0.25deg);
+}
+
+@media (max-width: 640px) {
+  .manifesto-text { margin-left: calc(-0.4 * var(--gutter)); margin-right: calc(-0.4 * var(--gutter)); transform: none; }
 }
