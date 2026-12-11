@@ -43,15 +43,23 @@
         <span class="nav-toggle__open" data-i18n="nav.menu">menu</span><span class="nav-toggle__close" data-i18n="nav.close">close ×</span>
       </button>
       <ul class="nav-links" id="nav-links" role="list">
-        <li><a href="index.html" data-i18n="nav.home">home</a></li>
-        <li><a href="gallery.html" data-i18n="nav.gallery">gallery</a></li>
-        <li><a href="archive.html" data-i18n="nav.archive">archive</a></li>
-        <li><a href="visitors.html" data-i18n="nav.visitors">your finds</a></li>
-        <li><a href="curious.html" data-i18n="nav.curious">curious</a></li>
-        <li><a href="ecology.html" aria-current="page" data-i18n="nav.ecology">ecology</a></li>
-        <li><a href="exhibitions.html" data-i18n="nav.exhibitions">exhibitions</a></li>
+        <li><a href="gallery.html" data-i18n="nav.gallery">gallery</a>
+          <ul class="nav-sub" role="list">
+            <li><a href="archive.html" data-i18n="nav.archive">archive</a></li>
+            <li><a href="visitors.html" data-i18n="nav.visitors">your finds</a></li>
+          </ul>
+        </li>
+        <li><a href="curious.html" class="is-section" data-i18n="nav.curious">curious</a>
+          <ul class="nav-sub" role="list">
+            <li><a href="ecology.html" aria-current="page" data-i18n="nav.ecology">ecology</a></li>
+          </ul>
+        </li>
         <li><a href="manifesto.html" data-i18n="nav.manifesto">manifesto</a></li>
-        <li><a href="about.html" data-i18n="nav.about">about</a></li>
+        <li><a href="about.html" data-i18n="nav.about">about</a>
+          <ul class="nav-sub" role="list">
+            <li><a href="exhibitions.html" data-i18n="nav.exhibitions">exhibitions</a></li>
+          </ul>
+        </li>
       </ul>
       <!-- Переключатель языка (переводы — в assets/js/i18n.js) -->
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.aria" hidden>
@@ -181,9 +189,14 @@
     <!-- ==================== ЗАГОЛОВОК ==================== -->
     <header class="page-head">
       <div class="container">
+        <!-- Вкладки раздела: страницы, которых нет в верхнем меню -->
+        <nav class="subnav" aria-label="In this section" data-i18n-aria="subnav.aria">
+          <a href="curious.html" data-i18n="nav.curious">curious</a>
+          <a href="ecology.html" aria-current="page" data-i18n="nav.ecology">ecology</a>
+        </nav>
         <div class="page-head__grid">
           <div>
-            <p class="kicker" data-i18n="eco.kicker">§ 08 · ecology</p>
+            <p class="kicker" data-i18n="eco.kicker">§ 09 · ecology</p>
             <h1 data-i18n="eco.h1">l’addition <span class="pos">n. f.</span></h1>
             <p class="page-head__def"><b>1.</b><span class="struck" data-i18n="eco.def">The bill you get at the end of a meal.</span></p>
             <p class="correction" style="margin-top: .6rem;">
@@ -215,7 +228,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-number" data-i18n="eco.receipt.no">§ 08.1 — the receipt</span>
+            <span class="section-number" data-i18n="eco.receipt.no">§ 09.1 — the receipt</span>
             <h2 data-i18n="eco.receipt.h">one person, one year <span class="pos">phr.</span></h2>
           </div>
         </div>
@@ -256,7 +269,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-number" data-i18n="eco.quiz.no">§ 08.2 — guess!</span>
+            <span class="section-number" data-i18n="eco.quiz.no">§ 09.2 — guess!</span>
             <h2 data-i18n="eco.quiz.h">guess the number <span class="pos">v. phr.</span></h2>
           </div>
           <p class="quiz-score" id="eco-quiz-score" aria-live="polite"></p>
@@ -272,7 +285,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-number" data-i18n="eco.r5.no">§ 08.3 — what can we do?</span>
+            <span class="section-number" data-i18n="eco.r5.no">§ 09.3 — what can we do?</span>
             <h2 data-i18n="eco.r5.h">the five R’s <span class="pos">n. pl.</span></h2>
           </div>
         </div>
@@ -307,7 +320,7 @@
     <section class="section" style="padding-top: 0;">
       <div class="container">
         <div class="statement">
-          <span class="section-number" data-i18n="eco.stmt.no">§ 08.4 — statement</span>
+          <span class="section-number" data-i18n="eco.stmt.no">§ 09.4 — statement</span>
           <h2 data-i18n="eco.stmt.h">why look at rubbish? <span class="pos">phr.</span></h2>
           <p class="statement__lead" data-i18n="eco.stmt.p1">Garbage of Paris started as a sociologist’s habit of looking down. But every photograph in this archive is also a line on the bill above: a sofa nobody wanted, the bottles of a Friday night, a single shoe.</p>
           <p data-i18n="eco.stmt.p2">The streets of Paris show what we consume — and how quickly we let it go. These pictures don’t lecture anyone. They ask you to look at what we would rather not see, because looking is the first step to throwing away less.</p>

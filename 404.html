@@ -41,15 +41,23 @@
         <span class="nav-toggle__open" data-i18n="nav.menu">menu</span><span class="nav-toggle__close" data-i18n="nav.close">close ×</span>
       </button>
       <ul class="nav-links" id="nav-links" role="list">
-        <li><a href="/index.html" data-i18n="nav.home">home</a></li>
-        <li><a href="/gallery.html" data-i18n="nav.gallery">gallery</a></li>
-        <li><a href="/archive.html" data-i18n="nav.archive">archive</a></li>
-        <li><a href="/visitors.html" data-i18n="nav.visitors">your finds</a></li>
-        <li><a href="/curious.html" data-i18n="nav.curious">curious</a></li>
-        <li><a href="/ecology.html" data-i18n="nav.ecology">ecology</a></li>
-        <li><a href="/exhibitions.html" data-i18n="nav.exhibitions">exhibitions</a></li>
+        <li><a href="/gallery.html" data-i18n="nav.gallery">gallery</a>
+          <ul class="nav-sub" role="list">
+            <li><a href="/archive.html" data-i18n="nav.archive">archive</a></li>
+            <li><a href="/visitors.html" data-i18n="nav.visitors">your finds</a></li>
+          </ul>
+        </li>
+        <li><a href="/curious.html" data-i18n="nav.curious">curious</a>
+          <ul class="nav-sub" role="list">
+            <li><a href="/ecology.html" data-i18n="nav.ecology">ecology</a></li>
+          </ul>
+        </li>
         <li><a href="/manifesto.html" data-i18n="nav.manifesto">manifesto</a></li>
-        <li><a href="/about.html" data-i18n="nav.about">about</a></li>
+        <li><a href="/about.html" data-i18n="nav.about">about</a>
+          <ul class="nav-sub" role="list">
+            <li><a href="/exhibitions.html" data-i18n="nav.exhibitions">exhibitions</a></li>
+          </ul>
+        </li>
       </ul>
       <!-- Переключатель языка (переводы — в assets/js/i18n.js) -->
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.aria" hidden>

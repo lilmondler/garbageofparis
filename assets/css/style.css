@@ -361,8 +361,12 @@ p + p { margin-top: 1em; }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(0.8rem, 1.2vw, 1.4rem);
+  gap: clamp(1rem, 2.2vw, 2rem);
 }
+
+/* Подразделы (архив, ваши находки, экология, выставки) видны только
+   в мобильном меню; на широком экране к ним ведут вкладки раздела */
+.nav-sub { display: none; }
 
 .nav-links a {
   font-family: var(--font-hand);
@@ -380,6 +384,7 @@ p + p { margin-top: 1em; }
   background-size: 100% 0.5em;
 }
 
+.nav-links a.is-section,
 .nav-links a[aria-current="page"] {
   color: var(--ink);
   background-image: var(--scribble-red-double);
@@ -1673,10 +1678,8 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
    18. МЕДИАЗАПРОСЫ
    ============================================================ */
 
-/* Меню прячется под кнопку «menu» на экранах уже 1200 px:
-   девять пунктов рядом с переключателем языка (на fr/ru слова длиннее)
-   в одну строку помещаются только на широком экране */
-@media (max-width: 1199px) {
+/* Меню прячется под кнопку «menu» на экранах уже 900 px */
+@media (max-width: 900px) {
   .nav-toggle { display: block; order: 3; }
 
   .lang-switch { margin-left: auto; border-left: 0; padding-left: 0; }
@@ -1707,16 +1710,21 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   }
 
   .nav-links a { font-size: 2.6rem; }
+
+  /* подразделы — под своим разделом, помельче */
+  .nav-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin: 0.1rem 0 0.5rem 1.4rem;
+  }
+  .nav-links .nav-sub a {
+    font-size: 1.75rem;
+    color: var(--grey);
+  }
+  .nav-links .nav-sub a[aria-current="page"] { color: var(--ink); }
 }
 
-/* Широкие экраны: девять пунктов меню и языки в одну строку (на fr/ru слова длиннее) */
-@media (min-width: 1200px) {
-  .nav { gap: 1rem; }
-  .nav-links { gap: 0.8rem; }
-  .nav-links a { font-size: 1.28rem; }
-  .lang-switch { padding-left: 0.8rem; }
-  .lang-switch button { font-size: 1.35rem; padding-left: 0.35rem; padding-right: 0.35rem; }
-}
 
 /* Совсем узкие телефоны: логотип, языки и «menu» в одну строку */
 @media (max-width: 400px) {
@@ -1975,4 +1983,171 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
     grid-template-columns: 1fr;
     grid-template-areas: "kicker" "word" "live" "text" "link";
   }
+}
+
+
+/* ============================================================
+   ВКЛАДКИ РАЗДЕЛА (галерея · архив · ваши находки и т.п.)
+   ============================================================ */
+
+.subnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.subnav a {
+  position: relative;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--ink-2);
+  padding: 0 0.15rem;
+  transition: color var(--ease);
+}
+
+.subnav a:hover { color: var(--blue); }
+
+.subnav a[aria-current="page"] {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.subnav a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  inset: -0.2em -0.55em -0.1em;
+  background: var(--circle-blue) no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   20. СВЕЖИЕ ДЕТАЛИ (немного, чтобы не спорить с фотографиями)
+   — подвал на крафтовой бумаге с рваным краем
+   — скрепка вместо скотча у части полароидов
+   — мазок маркера под номером раздела
+   — почтовая марка у главного фото
+   ============================================================ */
+
+/* --- Крафтовый подвал --- */
+.site-footer {
+  --kraft: #dcc8a4;
+  position: relative;
+  border-top: 0;
+  background-color: var(--kraft);
+  background-image: var(--paper-grain), var(--paper-grain);
+  background-size: 220px 220px, 140px 140px;
+  margin-top: calc(var(--space-xl) + 14px);
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14V8l5-3 6 4 5-5 7 3 5-4 7 5 6-3 7 4 5-5 6 3 7-4 6 5 7-3 5 4 7-5 6 3 6-2 7 5 6-4 5 2v9z' fill='%23dcc8a4'/%3E%3C/svg%3E") repeat-x left bottom / 120px 14px;
+  pointer-events: none;
+}
+
+.site-footer .pos,
+.site-footer .footer-copy,
+.site-footer .footer-def .struck { color: var(--ink-2); }
+.site-footer .footer-nav a { color: var(--ink); }
+
+/* --- Скрепка --- */
+.polaroid--clip::before {
+  top: -22px;
+  left: 14%;
+  width: 22px;
+  max-width: none;
+  height: 64px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='64' viewBox='0 0 22 64'%3E%3Cpath d='M15 22V52a5 5 0 0 1-10 0V9a7 7 0 0 1 14 0v46a9 9 0 0 1-18 0V18' fill='none' stroke='%23898b8f' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M15 22V52a5 5 0 0 1-10 0V9a7 7 0 0 1 14 0' fill='none' stroke='%23f2f2ef' stroke-width='.7' stroke-linecap='round' opacity='.8' transform='translate(-.6 -.4)'/%3E%3C/svg%3E") no-repeat center / contain;
+  box-shadow: none;
+  clip-path: none;
+  transform: rotate(-8deg);
+  filter: drop-shadow(1px 2px 1px rgba(40, 30, 10, 0.22));
+}
+
+/* --- Мазок маркера под номером раздела --- */
+.section-number {
+  width: fit-content;
+  padding: 0 0.35em;
+  margin-left: -0.35em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='20' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M2 11c14-3 30-4 48-3s33 1 47-2l1 8c-15 3-31 3-48 2S16 15 3 18z' fill='%23ecd27e' opacity='.8'/%3E%3C/svg%3E") no-repeat 0 85% / 100% 0.95em;
+}
+
+/* --- Почтовая марка у главного фото --- */
+.entry-hero__photo { position: relative; }
+
+.post-stamp {
+  position: absolute;
+  z-index: 3;
+  top: -1.4rem;
+  right: -1.6rem;
+  width: 84px;
+  transform: rotate(7deg);
+  filter: drop-shadow(0 2px 3px rgba(40, 30, 10, 0.25));
+  pointer-events: none;
+}
+
+.post-stamp__paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 102px;
+  padding: 11px 9px 10px;
+  background: var(--card);
+  /* перфорация: сплошная середина + дырочки по краю */
+  -webkit-mask:
+    linear-gradient(#000 0 0) center / calc(100% - 10px) calc(100% - 10px) no-repeat,
+    radial-gradient(circle, transparent 3px, #000 3.4px) -5px -5px / 10px 10px;
+          mask:
+    linear-gradient(#000 0 0) center / calc(100% - 10px) calc(100% - 10px) no-repeat,
+    radial-gradient(circle, transparent 3px, #000 3.4px) -5px -5px / 10px 10px;
+  box-shadow: inset 0 0 0 7px var(--card), inset 0 0 0 8.5px var(--blue);
+  font-family: var(--font-type);
+  color: var(--blue);
+  text-align: center;
+  line-height: 1;
+}
+
+.post-stamp__top {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.post-stamp__icon { width: 30px; height: 34px; }
+
+.post-stamp__value {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: var(--red);
+  letter-spacing: -0.02em;
+}
+
+/* штемпель гашения: волнистые линии поверх угла марки */
+.post-stamp::after {
+  content: '';
+  position: absolute;
+  left: -46px;
+  bottom: 16px;
+  width: 92px;
+  height: 26px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='26' viewBox='0 0 92 26'%3E%3Cg fill='none' stroke='%231c1b18' stroke-width='1.3' opacity='.55'%3E%3Cpath d='M0 4c8-4 15 4 23 0s15-4 23 0 15 4 23 0 15-4 23 0'/%3E%3Cpath d='M0 13c8-4 15 4 23 0s15-4 23 0 15 4 23 0 15-4 23 0'/%3E%3Cpath d='M0 22c8-4 15 4 23 0s15-4 23 0 15 4 23 0 15-4 23 0'/%3E%3C/g%3E%3C/svg%3E") no-repeat;
+  transform: rotate(-7deg);
+}
+
+@media (max-width: 640px) {
+  .post-stamp { right: -0.4rem; top: -1.2rem; width: 72px; }
+  .post-stamp__paper { height: 88px; padding: 10px 8px 9px; }
+  .post-stamp__icon { width: 24px; height: 28px; }
 }

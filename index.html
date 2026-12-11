@@ -41,15 +41,23 @@
         <span class="nav-toggle__open" data-i18n="nav.menu">menu</span><span class="nav-toggle__close" data-i18n="nav.close">close ×</span>
       </button>
       <ul class="nav-links" id="nav-links" role="list">
-        <li><a href="index.html" aria-current="page" data-i18n="nav.home">home</a></li>
-        <li><a href="gallery.html" data-i18n="nav.gallery">gallery</a></li>
-        <li><a href="archive.html" data-i18n="nav.archive">archive</a></li>
-        <li><a href="visitors.html" data-i18n="nav.visitors">your finds</a></li>
-        <li><a href="curious.html" data-i18n="nav.curious">curious</a></li>
-        <li><a href="ecology.html" data-i18n="nav.ecology">ecology</a></li>
-        <li><a href="exhibitions.html" data-i18n="nav.exhibitions">exhibitions</a></li>
+        <li><a href="gallery.html" data-i18n="nav.gallery">gallery</a>
+          <ul class="nav-sub" role="list">
+            <li><a href="archive.html" data-i18n="nav.archive">archive</a></li>
+            <li><a href="visitors.html" data-i18n="nav.visitors">your finds</a></li>
+          </ul>
+        </li>
+        <li><a href="curious.html" data-i18n="nav.curious">curious</a>
+          <ul class="nav-sub" role="list">
+            <li><a href="ecology.html" data-i18n="nav.ecology">ecology</a></li>
+          </ul>
+        </li>
         <li><a href="manifesto.html" data-i18n="nav.manifesto">manifesto</a></li>
-        <li><a href="about.html" data-i18n="nav.about">about</a></li>
+        <li><a href="about.html" data-i18n="nav.about">about</a>
+          <ul class="nav-sub" role="list">
+            <li><a href="exhibitions.html" data-i18n="nav.exhibitions">exhibitions</a></li>
+          </ul>
+        </li>
       </ul>
       <!-- Переключатель языка (переводы — в assets/js/i18n.js) -->
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.aria" hidden>
@@ -114,6 +122,13 @@
               </span>
               <figcaption class="polaroid__note">left at the door, Paris</figcaption>
             </figure>
+            <div class="post-stamp" aria-hidden="true">
+              <div class="post-stamp__paper">
+                <span class="post-stamp__top">Paris</span>
+                <svg class="post-stamp__icon" viewBox="0 0 30 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h24M11 8V5h8v3M5.5 8l2 22h15l2-22M12 13v12M18 13v12"/></svg>
+                <span class="post-stamp__value">0,00&nbsp;€</span>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -183,7 +198,7 @@
     <section class="section" style="padding-top: 0;">
       <div class="container">
         <a class="eco-teaser" href="ecology.html">
-          <span class="eco-teaser__kicker" data-i18n="index.eco.kicker">§ 08 · ecology</span>
+          <span class="eco-teaser__kicker" data-i18n="index.eco.kicker">§ 09 · ecology</span>
           <span class="eco-teaser__word" data-i18n="index.eco.word">l’addition <span class="pos">n. f.</span></span>
           <!-- Живой счётчик: считает main.js (initLiveWaste) -->
           <span class="eco-teaser__live">

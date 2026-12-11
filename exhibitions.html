@@ -42,15 +42,23 @@
         <span class="nav-toggle__open" data-i18n="nav.menu">menu</span><span class="nav-toggle__close" data-i18n="nav.close">close ×</span>
       </button>
       <ul class="nav-links" id="nav-links" role="list">
-        <li><a href="index.html" data-i18n="nav.home">home</a></li>
-        <li><a href="gallery.html" data-i18n="nav.gallery">gallery</a></li>
-        <li><a href="archive.html" data-i18n="nav.archive">archive</a></li>
-        <li><a href="visitors.html" data-i18n="nav.visitors">your finds</a></li>
-        <li><a href="curious.html" data-i18n="nav.curious">curious</a></li>
-        <li><a href="ecology.html" data-i18n="nav.ecology">ecology</a></li>
-        <li><a href="exhibitions.html" aria-current="page" data-i18n="nav.exhibitions">exhibitions</a></li>
+        <li><a href="gallery.html" data-i18n="nav.gallery">gallery</a>
+          <ul class="nav-sub" role="list">
+            <li><a href="archive.html" data-i18n="nav.archive">archive</a></li>
+            <li><a href="visitors.html" data-i18n="nav.visitors">your finds</a></li>
+          </ul>
+        </li>
+        <li><a href="curious.html" data-i18n="nav.curious">curious</a>
+          <ul class="nav-sub" role="list">
+            <li><a href="ecology.html" data-i18n="nav.ecology">ecology</a></li>
+          </ul>
+        </li>
         <li><a href="manifesto.html" data-i18n="nav.manifesto">manifesto</a></li>
-        <li><a href="about.html" data-i18n="nav.about">about</a></li>
+        <li><a href="about.html" class="is-section" data-i18n="nav.about">about</a>
+          <ul class="nav-sub" role="list">
+            <li><a href="exhibitions.html" aria-current="page" data-i18n="nav.exhibitions">exhibitions</a></li>
+          </ul>
+        </li>
       </ul>
       <!-- Переключатель языка (переводы — в assets/js/i18n.js) -->
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.aria" hidden>
@@ -74,13 +82,18 @@
     <!-- ==================== ЗАГОЛОВОК ==================== -->
     <header class="page-head">
       <div class="container">
+        <!-- Вкладки раздела: страницы, которых нет в верхнем меню -->
+        <nav class="subnav" aria-label="In this section" data-i18n-aria="subnav.aria">
+          <a href="about.html" data-i18n="nav.about">about</a>
+          <a href="exhibitions.html" aria-current="page" data-i18n="nav.exhibitions">exhibitions</a>
+        </nav>
         <div class="page-head__grid">
           <div>
-            <p class="kicker" data-i18n="exh.kicker">§ 09 · for venues and curators</p>
+            <p class="kicker" data-i18n="exh.kicker">§ 10 · for venues and curators</p>
             <h1 data-i18n="exh.h1">exhibitions <span class="pos">n. pl.</span></h1>
             <p class="page-head__def"><b>1.</b><span data-i18n="exh.def">A proposal for a photography exhibition in Paris.</span></p>
           </div>
-          <p class="page-head__note" data-i18n="exh.note">a proposal, not a price list ↓</p>
+          <p class="page-head__note" data-i18n="exh.note">an open proposal ↓</p>
         </div>
         <hr class="page-head__rule" />
       </div>
@@ -120,14 +133,14 @@
       <div class="container">
         <div class="exh-idea">
           <div>
-            <span class="section-number" data-i18n="exh.idea.no">§ 09.1 — the idea</span>
+            <span class="section-number" data-i18n="exh.idea.no">§ 10.1 — the idea</span>
             <h2 data-i18n="exh.idea.h">the idea <span class="pos">n.</span></h2>
           </div>
           <div class="exh-idea__text">
-            <p class="exh-idea__lead" data-i18n="exh.idea.p1">Garbage of Paris is an independent photography project I have been working on since 2022. It sits between visual sociology, urban ethnography and contemporary art — without settling into any of them.</p>
-            <p data-i18n="exh.idea.p2">The photographs record what is left on the streets of Paris: bags and bins, furniture, food, signs, single shoes. Every image has a date and a place. Together they make an archive of everyday life, seen from its back side.</p>
-            <p data-i18n="exh.idea.p3">The exhibition looks at how we decide what is beautiful and what is disgusting, where private life ends and public space begins, what we still see and what we have learned not to notice, what keeps its value and what loses it.</p>
-            <p data-i18n="exh.idea.p4">It is not an ecological campaign. Waste matters for the planet, and the website has a page about that — but the first aim here is simpler: to change the way we look at ordinary streets, and to ask what the city stops seeing.</p>
+            <p class="exh-idea__lead" data-i18n="exh.idea.p1">Garbage of Paris is an independent photography project I started in 2022. It moves between visual sociology, urban ethnography and contemporary art, without belonging entirely to any of them.</p>
+            <p data-i18n="exh.idea.p2">I photograph what people leave in the streets of Paris: bags and bins, furniture, food, writing on walls, a single shoe. Each picture has a date and a place. Together they form an archive of everyday life — of the part we usually keep out of sight.</p>
+            <p data-i18n="exh.idea.p3">The exhibition is about the lines we draw without thinking: between the beautiful and the repulsive, private and public, visible and invisible, what is still worth something and what is not.</p>
+            <p data-i18n="exh.idea.p4">It is not an environmental campaign. Waste is an ecological issue too — there is a page about it on this site — but the exhibition starts elsewhere: with the way we look at ordinary streets, and with what the city has stopped seeing.</p>
           </div>
         </div>
       </div>
@@ -138,18 +151,18 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-number" data-i18n="exh.sel.no">§ 09.2 — a selection</span>
+            <span class="section-number" data-i18n="exh.sel.no">§ 10.2 — a selection</span>
             <h2 data-i18n="exh.sel.h">a first selection <span class="pos">n.</span></h2>
           </div>
           <a href="gallery.html" class="hand-link" data-i18n="exh.sel.all">the whole archive →</a>
         </div>
-        <p class="exh-intro" data-i18n="exh.sel.intro">Nine photographs from the archive, in three themes. This is a starting point, not a final hang: the selection can change with the place.</p>
+        <p class="exh-intro" data-i18n="exh.sel.intro">Nine photographs from the archive, grouped into three themes. This is a first proposal, not a final selection: it can change with each venue.</p>
 
         <div class="chapter">
           <div class="chapter__head">
             <p class="chapter__no">I</p>
-            <h3 class="chapter__title" data-i18n="exh.ch1.h">private, outside</h3>
-            <p class="chapter__text" data-i18n="exh.ch1.t">Mattresses, chairs, bread, shoes: things from inside our homes that end up on the pavement, still carrying traces of the people who used them.</p>
+            <h3 class="chapter__title" data-i18n="exh.ch1.h">private, in the street</h3>
+            <p class="chapter__text" data-i18n="exh.ch1.t">Mattresses, chairs, bread, shoes. Things from inside our homes end up on the pavement, still marked by the people who used them.</p>
           </div>
           <div class="chapter__photos" data-curated="2026-07-13_sleeping-area.jpg,2026-08-15_red-chair.jpg,photo_2024-08-04_18-39-15.jpg"></div>
         </div>
@@ -157,8 +170,8 @@
         <div class="chapter">
           <div class="chapter__head">
             <p class="chapter__no">II</p>
-            <h3 class="chapter__title" data-i18n="exh.ch2.h">beautiful / disgusting</h3>
-            <p class="chapter__text" data-i18n="exh.ch2.t">A red umbrella, striped popcorn boxes, crates stacked like a wall. Rubbish can be composed, colourful, almost elegant. Where exactly does disgust begin?</p>
+            <h3 class="chapter__title" data-i18n="exh.ch2.h">beautiful / repulsive</h3>
+            <p class="chapter__text" data-i18n="exh.ch2.t">A red umbrella, striped popcorn boxes, crates stacked into a wall. Rubbish can be colourful, balanced, almost elegant. So where does disgust begin?</p>
           </div>
           <div class="chapter__photos" data-curated="photo_2025-10-13_10-51-22.jpg,photo_2026-04-06_19-26-28.jpg,2026-09-15_ecole-des-francs-bourgeois.jpg"></div>
         </div>
@@ -167,7 +180,7 @@
           <div class="chapter__head">
             <p class="chapter__no">III</p>
             <h3 class="chapter__title" data-i18n="exh.ch3.h">what we no longer see</h3>
-            <p class="chapter__text" data-i18n="exh.ch3.t">People walk past, check their phones, carry their shopping. The rubbish is in plain sight — and almost invisible.</p>
+            <p class="chapter__text" data-i18n="exh.ch3.t">People walk by, look at their phones, carry their shopping. The rubbish is right there, and nobody sees it.</p>
           </div>
           <div class="chapter__photos" data-curated="photo_2024-06-20_00-28-22.jpg,2026-10-18_decay.jpg,2026-04-18_basics.jpg"></div>
         </div>
@@ -179,22 +192,22 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-number" data-i18n="exh.fmt.no">§ 09.3 — formats</span>
+            <span class="section-number" data-i18n="exh.fmt.no">§ 10.3 — formats</span>
             <h2 data-i18n="exh.fmt.h">possible formats <span class="pos">n. pl.</span></h2>
           </div>
         </div>
         <div class="exh-formats">
-          <p class="exh-intro" data-i18n="exh.fmt.intro">Everything below is open to discussion and will be adapted to each place. Nothing is fixed in advance.</p>
+          <p class="exh-intro" data-i18n="exh.fmt.intro">Everything here is open to discussion and depends on the venue. Nothing is fixed yet.</p>
           <div class="fiche">
-            <p class="fiche__head"><span data-i18n="exh.fmt.fiche">exhibition sheet</span><span>GOP-EXH</span></p>
+            <p class="fiche__head"><span data-i18n="exh.fmt.fiche">project outline</span><span>GOP-EXH</span></p>
             <ul class="fiche__list">
-              <li data-i18n="exh.fmt.1">a temporary exhibition of photographs from the Garbage of Paris archive;</li>
-              <li data-i18n="exh.fmt.2">free entrance for visitors;</li>
-              <li data-i18n="exh.fmt.3">preferably a non-commercial collaboration, without a rental fee for the space;</li>
-              <li data-i18n="exh.fmt.4">the number of photographs, their size, the length of the show and the way they are hung can be adapted to each space;</li>
-              <li data-i18n="exh.fmt.5">open to cultural, artistic, educational and associative organisations.</li>
+              <li data-i18n="exh.fmt.1">a temporary exhibition of photographs from the archive;</li>
+              <li data-i18n="exh.fmt.2">free admission;</li>
+              <li data-i18n="exh.fmt.3">ideally a non-commercial partnership, with no rent for the space;</li>
+              <li data-i18n="exh.fmt.4">the number and size of the prints, the length of the show and the hanging can all be adapted to the space;</li>
+              <li data-i18n="exh.fmt.5">open to cultural, artistic, educational and community organisations.</li>
             </ul>
-            <p class="fiche__extra" data-i18n="exh.fmt.extra">possibly: for libraries, schools and families, the website’s interactive pages — a history of rubbish and its ecological “bill” — can accompany the visit.</p>
+            <p class="fiche__extra" data-i18n="exh.fmt.extra">also possible: in libraries, schools or for families, the site’s interactive pages on the history and the cost of rubbish can accompany the visit.</p>
             <span class="fiche__stamp" aria-hidden="true" data-i18n="exh.fmt.stamp">to be discussed</span>
           </div>
         </div>
@@ -206,10 +219,10 @@
       <div class="container">
         <div class="exh-invite">
           <div>
-            <span class="section-number" data-i18n="exh.inv.no">§ 09.4 — an invitation</span>
+            <span class="section-number" data-i18n="exh.inv.no">§ 10.4 — an invitation</span>
             <h2 data-i18n="exh.inv.h">an invitation <span class="pos">n.</span></h2>
-            <p class="exh-invite__lead" data-i18n="exh.inv.p1">I am looking for places in Paris that would like to show this work: independent cultural spaces, associative cafés, galleries, universities, libraries and médiathèques.</p>
-            <p data-i18n="exh.inv.p2">If your walls, corridors or windows could host a few bins for a while, I would be glad to hear from you.</p>
+            <p class="exh-invite__lead" data-i18n="exh.inv.p1">I am looking for places in Paris that would like to show this work: independent cultural spaces, community cafés, galleries, universities, libraries and médiathèques.</p>
+            <p data-i18n="exh.inv.p2">If you have a wall, a corridor or a window to spare for a while, I would be glad to hear from you.</p>
           </div>
 
           <!--
@@ -218,7 +231,7 @@
           -->
           <div class="exh-contact" id="contact">
             <p class="kicker" data-i18n="exh.contact.kicker">contact</p>
-            <p class="exh-contact__text" data-i18n="exh.contact.text">The quickest way to reach me is a message on Instagram or Telegram. Tell me a little about your place and its walls — we will see together what is possible.</p>
+            <p class="exh-contact__text" data-i18n="exh.contact.text">The easiest way to reach me is a message on Instagram or Telegram. Tell me a little about your venue, and we will see together what is possible.</p>
             <div class="actions">
               <a href="https://www.instagram.com/garbageofparis" class="btn btn--ink" target="_blank" rel="noopener">instagram ↗</a>
               <a href="https://t.me/garbageofparis" class="btn" target="_blank" rel="noopener">telegram ↗</a>
