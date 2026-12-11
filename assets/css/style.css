@@ -2030,7 +2030,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
    — подвал на крафтовой бумаге с рваным краем
    — скрепка вместо скотча у части полароидов
    — мазок маркера под номером раздела
-   — почтовая марка у главного фото
+   — почтовая марка у главного фото (без номинала)
    ============================================================ */
 
 /* --- Крафтовый подвал --- */
@@ -2100,8 +2100,9 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  height: 102px;
+  justify-content: center;
+  gap: 9px;
+  height: 92px;
   padding: 11px 9px 10px;
   background: var(--card);
   /* перфорация: сплошная середина + дырочки по краю */
@@ -2126,13 +2127,6 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 
 .post-stamp__icon { width: 30px; height: 34px; }
 
-.post-stamp__value {
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: 0.95rem;
-  color: var(--red);
-  letter-spacing: -0.02em;
-}
 
 /* штемпель гашения: волнистые линии поверх угла марки */
 .post-stamp::after {
@@ -2148,6 +2142,6 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 
 @media (max-width: 640px) {
   .post-stamp { right: -0.4rem; top: -1.2rem; width: 72px; }
-  .post-stamp__paper { height: 88px; padding: 10px 8px 9px; }
+  .post-stamp__paper { height: 80px; padding: 10px 8px 9px; }
   .post-stamp__icon { width: 24px; height: 28px; }
 }
