@@ -197,6 +197,7 @@
       'index.card.open': 'ouvrir →',
       'index.card.read': 'lire →',
       'theme.dark': 'Thème sombre',
+      'theme.label': 'thème sombre',
       'index.card.exhibitions': 'Une proposition d’exposition photographique à Paris, pour les lieux et les commissaires.',
       'index.hero.caption': 'laissé devant la porte, Paris',
 
@@ -559,6 +560,7 @@
       'index.card.open': 'открыть →',
       'index.card.read': 'читать →',
       'theme.dark': 'Тёмная тема',
+      'theme.label': 'тёмная тема',
       'index.card.exhibitions': 'Предложение фотовыставки в Париже — для площадок и кураторов.',
       'index.hero.caption': 'оставлено у двери, Париж',
 

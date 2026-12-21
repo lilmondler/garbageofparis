@@ -401,6 +401,7 @@ p + p { margin-top: 1em; }
   color: var(--blue);
   padding: 0.2rem 0.4rem;
   margin-right: -0.4rem;
+  white-space: nowrap;
 }
 
 .nav-toggle__close { display: none; }
@@ -1686,6 +1687,12 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   .nav-toggle { font-size: 1.35rem; }
 }
 
+/* 340px и уже: вместо «закрыть ×» только крестик (подпись остаётся в aria-label) */
+@media (max-width: 340px) {
+  .nav-toggle[aria-expanded="true"] .nav-toggle__close { font-size: 0; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__close::after { content: '×'; font-size: 1.9rem; }
+}
+
 @media (max-width: 1024px) {
   .entry-hero__grid { grid-template-columns: 1fr; }
   .entry-hero__photo { width: min(100%, 380px); margin-top: var(--space-md); }
@@ -1995,12 +2002,23 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
    тонкие линии, мягкие тени, прозрачная шапка.
    ============================================================ */
 
-/* --- Шапка: тонкий лист кальки --- */
+/* --- Шапка: тонкий лист кальки ---
+   Размытие — на отдельном слое ::before. Если повесить backdrop-filter
+   на саму шапку, мобильное меню (position: fixed) сжимается до её размера
+   и выпадает на страницу без фона. */
 .site-header {
-  background-color: color-mix(in srgb, var(--paper) 84%, transparent);
+  background: transparent;
+  border-bottom-color: var(--line);
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: color-mix(in srgb, var(--paper) 86%, transparent);
   -webkit-backdrop-filter: blur(10px) saturate(1.1);
           backdrop-filter: blur(10px) saturate(1.1);
-  border-bottom-color: var(--line);
 }
 
 /* --- Кнопки: бумажные ярлычки --- */
@@ -2211,3 +2229,22 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 }
 .theme-toggle:hover { color: var(--ink); transform: rotate(-20deg); }
 .theme-toggle svg { width: 1.25rem; height: 1.25rem; }
+
+/* пункт «тёмная тема» внутри мобильного меню; в шапке на телефоне кнопки нет */
+.nav-theme { display: none; }
+
+@media (max-width: 900px) {
+  .theme-toggle { display: none; }
+  .nav-theme { display: block; margin-top: 1.4rem; }
+  .nav-theme button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-hand);
+    font-weight: 600;
+    font-size: 1.75rem;
+    color: var(--grey);
+  }
+  .nav-theme button[aria-pressed="true"] { color: var(--blue); }
+  .nav-theme svg { width: 1.3rem; height: 1.3rem; }
+}
