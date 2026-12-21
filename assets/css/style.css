@@ -37,8 +37,8 @@
   color-scheme: light;
 
   /* Цвета */
-  --paper:     #f5f1e9;   /* бумага */
-  --w-black:   900;       /* вес крупных заголовков */
+  --paper:     #f7f4ee;   /* бумага */
+  --w-black:   780;       /* «чёрный» вес заголовков — легче, чем 900 */
   --paper-2:   #ebe5d8;   /* подложка, пустое фото */
   --card:      #fdfcf7;   /* рамка полароида, карточки */
   --ink:       #1c1b18;   /* почти-чёрный */
@@ -48,7 +48,7 @@
   --blue:      #233f8f;   /* синяя ручка/маркер */
   --red:       #cf3b2c;   /* красная ручка */
   --tape:      rgba(231, 220, 182, 0.86);
-  --shadow:    0 1px 2px rgba(40, 30, 10, 0.08), 0 18px 30px -16px rgba(40, 30, 10, 0.38);
+  --shadow:    0 1px 1px rgba(40, 30, 10, 0.05), 0 12px 24px -16px rgba(40, 30, 10, 0.3);
 
   /* Шрифты */
   --font-serif: 'Literata', Georgia, 'Times New Roman', serif;
@@ -1457,6 +1457,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 .about-sidebar .polaroid__photo { aspect-ratio: 4 / 5; }
 
 
+
 .about-content h3 {
   display: flex;
   align-items: baseline;
@@ -1830,13 +1831,14 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
     "word   text"
     "word   link";
   gap: 0.6rem clamp(1.5rem, 5vw, 4rem);
-  align-items: center;
-  padding: clamp(1.2rem, 3vw, 2rem) 0 0;
-  border-top: 2px solid var(--ink);
-  color: var(--ink);
+  align-items: end;
+  padding: clamp(1.5rem, 4vw, 2.8rem);
+  box-shadow: var(--shadow);
+  transform: rotate(-0.5deg);
+  transition: transform 0.35s var(--ease-out);
 }
 
-.eco-teaser:hover .eco-teaser__link { transform: translateX(4px); }
+.eco-teaser:hover { transform: rotate(0deg) translateY(-3px); }
 
 .eco-teaser__kicker {
   grid-area: kicker;
@@ -1919,7 +1921,6 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   font-size: 1.7rem;
   color: var(--blue);
   padding-bottom: 0.3rem;
-  transition: transform 0.25s var(--ease-out);
   background: var(--scribble-red) no-repeat left bottom / 100% 0.45em;
 }
 
@@ -1967,6 +1968,114 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   inset: -0.2em -0.55em -0.1em;
   background: var(--circle-blue) no-repeat center / 100% 100%;
   pointer-events: none;
+}
+
+
+/* ============================================================
+   20. ПОДВАЛ: лист бумаги потемнее, без украшений
+   ============================================================ */
+
+.site-footer {
+  border-top: 0;
+  background-color: var(--paper-2);
+  background-image: var(--paper-grain);
+}
+
+.site-footer .pos,
+.site-footer .footer-copy,
+.site-footer .footer-def .struck { color: var(--ink-2); }
+.site-footer .footer-nav a { color: var(--ink); }
+
+
+
+/* ============================================================
+   21. ЛЁГКАЯ БУМАГА
+   Меньше чёрного и жирного, больше бумаги: светлые листы
+   вместо тёмных плашек, ярлычки вместо чёрных кнопок,
+   тонкие линии, мягкие тени, прозрачная шапка.
+   ============================================================ */
+
+/* --- Шапка: тонкий лист кальки --- */
+.site-header {
+  background-color: rgba(247, 244, 238, 0.82);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+          backdrop-filter: blur(10px) saturate(1.1);
+  border-bottom-color: rgba(216, 208, 192, 0.7);
+}
+
+/* --- Кнопки: бумажные ярлычки --- */
+.btn {
+  border-width: 1px;
+  box-shadow: 2px 2px 0 rgba(28, 27, 24, 0.85);
+}
+.btn:hover  { box-shadow: 4px 4px 0 rgba(28, 27, 24, 0.85); }
+.btn:active { box-shadow: 1px 1px 0 rgba(28, 27, 24, 0.85); }
+
+.btn--ink {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 2px 2px 0 var(--red);
+}
+.btn--ink:hover { box-shadow: 4px 4px 0 var(--red); }
+
+/* --- Линия под шапкой страницы: тоньше и светлее --- */
+.page-head__rule { height: 0.45rem; opacity: 0.55; }
+
+/* --- Лист в клетку: общий вид для бывших чёрных плашек --- */
+.eco-teaser,
+.live {
+  position: relative;
+  color: var(--ink);
+  background:
+    linear-gradient(rgba(35, 63, 143, 0.075) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(35, 63, 143, 0.075) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--card);
+}
+
+/* полоска скотча сверху листа */
+.eco-teaser::before,
+.live::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 130px;
+  height: 26px;
+  background: var(--tape);
+  box-shadow: 0 1px 2px rgba(60, 50, 20, 0.1);
+  transform: translateX(-50%) rotate(-2.5deg);
+  clip-path: polygon(3% 0, 97% 4%, 100% 22%, 97% 45%, 100% 70%, 96% 100%, 2% 96%, 0 74%, 3% 50%, 0 26%);
+}
+
+.eco-teaser__kicker,
+.eco-teaser__lead { color: var(--red); }
+.eco-teaser__lead::before { background: var(--red); }
+.eco-teaser__word .pos { color: var(--grey); }
+.eco-teaser__number { color: var(--ink); }
+.eco-teaser__unit,
+.eco-teaser__link { color: var(--blue); }
+.eco-teaser__text { color: var(--ink-2); }
+
+/* --- Манифест на листе бумаги с полем, как в тетради --- */
+.manifesto-text {
+  position: relative;
+  max-width: calc(var(--text-col) + 2 * clamp(1.2rem, 5vw, 3.5rem));
+  padding: clamp(1.8rem, 5vw, 3.5rem) clamp(1.2rem, 5vw, 3.5rem) clamp(2rem, 5vw, 3.5rem) clamp(2.4rem, 6vw, 4.5rem);
+  background:
+    linear-gradient(90deg, transparent calc(clamp(2.4rem, 6vw, 4.5rem) - 1.3rem), rgba(207, 59, 44, 0.32) 0 calc(clamp(2.4rem, 6vw, 4.5rem) - 1.3rem + 1px), transparent 0),
+    var(--paper-grain),
+    var(--card);
+  /* второй лист под первым — край выглядывает снизу справа */
+  box-shadow:
+    0 1px 1px rgba(40, 30, 10, 0.05),
+    7px 8px 0 -1px var(--paper-2),
+    7px 8px 1px 0 rgba(40, 30, 10, 0.1),
+    0 18px 30px -18px rgba(40, 30, 10, 0.35);
+  transform: rotate(-0.25deg);
+}
+
+@media (max-width: 640px) {
+  .manifesto-text { margin-left: calc(-0.4 * var(--gutter)); margin-right: calc(-0.4 * var(--gutter)); transform: none; }
 }
 
 

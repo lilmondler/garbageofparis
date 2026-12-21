@@ -10,8 +10,9 @@
 .live {
   position: relative;
   text-align: center;
-  padding: clamp(1rem, 3vw, 2rem) 0;
-  color: var(--ink);
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 3rem);
+  box-shadow: var(--shadow);
+  transform: rotate(-0.4deg);
 }
 
 .live__kicker {
@@ -597,3 +598,30 @@
 }
 
 .promise__en .r { font-size: 1.2em; }
+
+
+/* ---------- лёгкая бумага: счётчик на листе в клетку ---------- */
+/* скотч — в style.css (раздел «Лёгкая бумага») */
+.live {
+  color: var(--ink);
+  background:
+    linear-gradient(rgba(35, 63, 143, 0.075) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(35, 63, 143, 0.075) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--card);
+}
+.live__kicker { color: var(--red); }
+.live__kicker::before { background: var(--red); }
+.live__lead,
+.live__sub { color: var(--ink-2); }
+.live__unit { color: var(--blue); }
+.live__sub b { color: var(--red); }
+.live__note { color: var(--grey); }
+
+.quiz-card__options button {
+  border-width: 1px;
+  background: var(--card);
+  box-shadow: 2px 2px 0 rgba(28, 27, 24, 0.8);
+}
+.quiz-card__options button:hover { box-shadow: 3px 3px 0 rgba(28, 27, 24, 0.8); }
+
+.promise__box { border-width: 1.5px; }
