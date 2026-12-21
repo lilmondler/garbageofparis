@@ -246,7 +246,8 @@
   function fmt(n, digits) {
     const d = digits == null ? (n < 10 ? 1 : 0) : digits;
     try {
-      return new Intl.NumberFormat(lang(), { maximumFractionDigits: d, minimumFractionDigits: 0 }).format(n);
+      // узкий пробел (фр.) есть не во всех шрифтах — заменяем обычным неразрывным
+      return new Intl.NumberFormat(lang(), { maximumFractionDigits: d, minimumFractionDigits: 0 }).format(n).replace(/\u202f/g, '\u00a0');
     } catch (e) {
       return String(Math.round(n * Math.pow(10, d)) / Math.pow(10, d));
     }

@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{var t=localStorage.getItem('gop-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <title data-i18n="curious.title">Curious — Garbage of Paris</title>
   <meta name="description" data-i18n-content="curious.desc" content="Pull things out of an interactive Paris bin and learn the history of rubbish: Eugène Poubelle, rag-pickers, a hill made of jars and more." />
-  <meta name="theme-color" content="#f5f1e9" />
+  <meta name="theme-color" content="#f7f4ee" />
 
   <!-- Превью ссылки в соцсетях и мессенджерах -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://garbageofparis.fr/curious.html" />
   <meta property="og:site_name" content="Garbage of Paris" />
   <meta property="og:title" content="Curious — Garbage of Paris" />
   <meta property="og:description" content="Pull things out of an interactive Paris bin and learn the history of rubbish: Eugène Poubelle, rag-pickers, a hill made of jars and more." />
@@ -17,9 +19,11 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <link rel="canonical" href="https://garbageofparis.fr/curious.html" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 
-  <!-- Шрифты: Literata (заголовки и текст) + Caveat (рукописные пометки) + Courier Prime (бирки).
+  <!-- Шрифты: Literata (заголовки, текст, бирки) + Caveat (рукописные пометки) — два шрифта.
        Файлы лежат в assets/fonts — без Google Fonts. -->
   <link rel="preload" href="assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -59,6 +63,7 @@
             <li><a href="exhibitions.html" data-i18n="nav.exhibitions">exhibitions</a></li>
           </ul>
         </li>
+        <li class="nav-theme"><button type="button" data-theme-toggle aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><span data-i18n="theme.label">dark theme</span></button></li>
       </ul>
       <!-- Переключатель языка (переводы — в assets/js/i18n.js) -->
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.aria" hidden>
@@ -66,6 +71,9 @@
         <button type="button" data-set-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">fr</button>
         <button type="button" data-set-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">ru</button>
       </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme" data-i18n-aria="theme.dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      </button>
     </nav>
   </header>
 
@@ -80,33 +88,33 @@
         </filter>
     <!-- 1. Ящик Пубеля, 1883 -->
     <symbol id="o-poubelle" viewBox="0 0 200 200">
-      <rect x="50" y="72" width="100" height="104" rx="5" fill="#b8b2a6" stroke="#1c1b18" stroke-width="4"/>
-      <path d="M70 84 V168 M100 84 V168 M130 84 V168" stroke="#8f897d" stroke-width="4"/>
-      <path d="M40 74 H160 L152 54 H48 Z" fill="#9e978a" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
-      <rect x="86" y="40" width="28" height="14" rx="4" fill="#9e978a" stroke="#1c1b18" stroke-width="4"/>
+      <rect x="50" y="72" width="100" height="104" rx="5" fill="#ebe5d8" stroke="#1c1b18" stroke-width="4"/>
+      <path d="M70 84 V168 M100 84 V168 M130 84 V168" stroke="#ebe5d8" stroke-width="4"/>
+      <path d="M40 74 H160 L152 54 H48 Z" fill="#ebe5d8" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="86" y="40" width="28" height="14" rx="4" fill="#ebe5d8" stroke="#1c1b18" stroke-width="4"/>
       <rect x="66" y="108" width="68" height="30" fill="#fdfcf7" stroke="#1c1b18" stroke-width="3"/>
-      <text x="100" y="130" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="21" fill="#1c1b18">1883</text>
+      <text x="100" y="130" text-anchor="middle" font-family="Literata, Georgia, serif" font-weight="700" font-size="21" fill="#1c1b18">1883</text>
       <path d="M50 96 h-10 v26 h10 M150 96 h10 v26 h-10" fill="none" stroke="#1c1b18" stroke-width="4"/>
     </symbol>
 
     <!-- 2. Корзина-хотта тряпичника -->
     <symbol id="o-hotte" viewBox="0 0 200 200">
       <path d="M68 50 C 74 22, 98 30, 102 44 C 110 24, 136 30, 134 52 Z" fill="#cf3b2c" stroke="#1c1b18" stroke-width="3.5" stroke-linejoin="round"/>
-      <path d="M52 50 H148 L130 178 H70 Z" fill="#d9b27a" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M55 72 Q100 80 145 72 M58 96 Q100 104 142 96 M61 120 Q100 128 139 120 M64 144 Q100 152 136 144 M67 166 Q100 172 133 166" fill="none" stroke="#8a5a20" stroke-width="3"/>
-      <path d="M84 52 L88 178 M116 52 L112 178" stroke="#8a5a20" stroke-width="3"/>
+      <path d="M52 50 H148 L130 178 H70 Z" fill="#ebe5d8" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M55 72 Q100 80 145 72 M58 96 Q100 104 142 96 M61 120 Q100 128 139 120 M64 144 Q100 152 136 144 M67 166 Q100 172 133 166" fill="none" stroke="#1c1b18" stroke-width="3"/>
+      <path d="M84 52 L88 178 M116 52 L112 178" stroke="#1c1b18" stroke-width="3"/>
       <path d="M160 22 L172 176" stroke="#1c1b18" stroke-width="5" stroke-linecap="round"/>
       <path d="M160 22 C 150 8, 134 12, 138 28" fill="none" stroke="#1c1b18" stroke-width="5" stroke-linecap="round"/>
     </symbol>
 
     <!-- 3. Булыжник-пáве -->
     <symbol id="o-pave" viewBox="0 0 200 200">
-      <path d="M100 48 L162 78 L100 108 L38 78 Z" fill="#d6d0c4" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M38 78 L100 108 L100 170 L38 140 Z" fill="#a9a397" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M162 78 L100 108 L100 170 L162 140 Z" fill="#8f897d" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
-      <circle cx="80" cy="76" r="3" fill="#8f897d"/><circle cx="118" cy="70" r="2.5" fill="#8f897d"/><circle cx="104" cy="88" r="2" fill="#8f897d"/>
-      <circle cx="62" cy="122" r="3" fill="#7a756b"/><circle cx="130" cy="130" r="3" fill="#6d685f"/>
-      <path d="M22 182 C 50 172, 70 192, 98 180 S 150 172, 178 184" fill="none" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      <path d="M100 48 L162 78 L100 108 L38 78 Z" fill="#ebe5d8" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 78 L100 108 L100 170 L38 140 Z" fill="#ebe5d8" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M162 78 L100 108 L100 170 L162 140 Z" fill="#ebe5d8" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="80" cy="76" r="3" fill="#ebe5d8"/><circle cx="118" cy="70" r="2.5" fill="#ebe5d8"/><circle cx="104" cy="88" r="2" fill="#ebe5d8"/>
+      <circle cx="62" cy="122" r="3" fill="#ebe5d8"/><circle cx="130" cy="130" r="3" fill="#1c1b18"/>
+      <path d="M22 182 C 50 172, 70 192, 98 180 S 150 172, 178 184" fill="none" stroke="#1c1b18" stroke-width="4" stroke-linecap="round" opacity=".7"/>
     </symbol>
 
     <!-- 4. Ночной горшок -->
@@ -115,27 +123,27 @@
       <path d="M42 80 H158 C 158 142, 138 172, 100 172 C 62 172, 42 142, 42 80 Z" fill="#fdfcf7" stroke="#1c1b18" stroke-width="4"/>
       <path d="M48 110 Q100 124 152 110" fill="none" stroke="#233f8f" stroke-width="5"/>
       <ellipse cx="100" cy="80" rx="62" ry="13" fill="#ebe5d8" stroke="#1c1b18" stroke-width="4"/>
-      <path d="M100 28 c 6 10 10 16 10 22 a 10 10 0 0 1 -20 0 c 0 -6 4 -12 10 -22 z" fill="#8fb3e0" stroke="#233f8f" stroke-width="3"/>
-      <path d="M140 40 c 4 7 7 11 7 15 a 7 7 0 0 1 -14 0 c 0 -4 3 -8 7 -15 z" fill="#8fb3e0" stroke="#233f8f" stroke-width="2.5"/>
+      <path d="M100 28 c 6 10 10 16 10 22 a 10 10 0 0 1 -20 0 c 0 -6 4 -12 10 -22 z" fill="#233f8f" stroke="#233f8f" stroke-width="3"/>
+      <path d="M140 40 c 4 7 7 11 7 15 a 7 7 0 0 1 -14 0 c 0 -4 3 -8 7 -15 z" fill="#233f8f" stroke="#233f8f" stroke-width="2.5"/>
     </symbol>
 
     <!-- 5. Амфора с Монте-Тестаччо -->
     <symbol id="o-amphora" viewBox="0 0 200 200">
-      <path d="M84 26 H116 V44 C 148 54, 160 86, 154 120 C 148 150, 126 164, 110 176 L100 190 L90 176 C 74 164, 52 150, 46 120 C 40 86, 52 54, 84 44 Z" fill="#c26b3e" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M84 26 H116 V44 C 148 54, 160 86, 154 120 C 148 150, 126 164, 110 176 L100 190 L90 176 C 74 164, 52 150, 46 120 C 40 86, 52 54, 84 44 Z" fill="#cf3b2c" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
       <path d="M84 50 C 58 46, 58 80, 70 86 M116 50 C 142 46, 142 80, 130 86" fill="none" stroke="#1c1b18" stroke-width="6" stroke-linecap="round"/>
       <path d="M150 94 L130 104 L138 124 L156 118" fill="#f5f1e9" stroke="#1c1b18" stroke-width="3.5" stroke-linejoin="round"/>
       <path d="M104 64 L114 84 L100 100 L116 122 L106 140" fill="none" stroke="#1c1b18" stroke-width="3.5" stroke-linejoin="round"/>
-      <path d="M60 110 Q100 120 140 110" fill="none" stroke="#8a4a26" stroke-width="3"/>
+      <path d="M60 110 Q100 120 140 110" fill="none" stroke="#1c1b18" stroke-width="3"/>
     </symbol>
 
     <!-- 6. Свёрнутый коврик в водостоке -->
     <symbol id="o-tapis" viewBox="0 0 200 200">
       <path d="M48 82 H158 A 18 30 0 0 1 158 142 H48 Z" fill="#cf3b2c" stroke="#1c1b18" stroke-width="4"/>
       <path d="M72 82 V142 M96 82 V142 M120 82 V142 M144 82 V142" stroke="#233f8f" stroke-width="5"/>
-      <ellipse cx="48" cy="112" rx="18" ry="30" fill="#e8d9b0" stroke="#1c1b18" stroke-width="4"/>
-      <path d="M48 112 m -3 0 a 3 4 0 1 1 6 0 a 7 10 0 1 1 -12 0 a 11 16 0 1 1 22 0" fill="none" stroke="#8a5a20" stroke-width="2.5"/>
+      <ellipse cx="48" cy="112" rx="18" ry="30" fill="#ebe5d8" stroke="#1c1b18" stroke-width="4"/>
+      <path d="M48 112 m -3 0 a 3 4 0 1 1 6 0 a 7 10 0 1 1 -12 0 a 11 16 0 1 1 22 0" fill="none" stroke="#1c1b18" stroke-width="2.5"/>
       <path d="M20 168 C 45 158, 60 178, 85 168 S 125 158, 150 168 S 180 176, 190 166" fill="none" stroke="#233f8f" stroke-width="5" stroke-linecap="round"/>
-      <path d="M30 184 C 55 174, 70 194, 95 184 S 135 174, 160 184" fill="none" stroke="#8fb3e0" stroke-width="4" stroke-linecap="round"/>
+      <path d="M30 184 C 55 174, 70 194, 95 184 S 135 174, 160 184" fill="none" stroke="#233f8f" stroke-width="4" stroke-linecap="round"/>
     </symbol>
 
     <!-- 7. Стеклянная бутылка, которая перерабатывается бесконечно -->
@@ -144,36 +152,36 @@
       <path d="M140 42 L152 58 L134 64" fill="none" stroke="#233f8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M152 140 A 62 62 0 0 1 50 146" fill="none" stroke="#233f8f" stroke-width="5" stroke-linecap="round"/>
       <path d="M60 160 L48 144 L66 138" fill="none" stroke="#233f8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M90 30 H110 V58 C 110 70, 128 76, 128 96 V160 C 128 168, 124 172, 116 172 H84 C 76 172, 72 168, 72 160 V96 C 72 76, 90 70, 90 58 Z" fill="#5f8a5a" fill-opacity=".8" stroke="#1c1b18" stroke-width="4"/>
-      <rect x="86" y="22" width="28" height="12" rx="3" fill="#7a756b" stroke="#1c1b18" stroke-width="3"/>
-      <path d="M82 100 V150" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+      <path d="M90 30 H110 V58 C 110 70, 128 76, 128 96 V160 C 128 168, 124 172, 116 172 H84 C 76 172, 72 168, 72 160 V96 C 72 76, 90 70, 90 58 Z" fill="#ebe5d8" fill-opacity=".8" stroke="#1c1b18" stroke-width="4"/>
+      <rect x="86" y="22" width="28" height="12" rx="3" fill="#ebe5d8" stroke="#1c1b18" stroke-width="3"/>
+      <path d="M82 100 V150" stroke="#fdfcf7" stroke-width="6" stroke-linecap="round" opacity=".6"/>
     </symbol>
 
     <!-- 8. Банановая кожура -->
     <symbol id="o-banana" viewBox="0 0 200 200">
-      <path d="M94 116 C 64 110, 40 84, 40 48 C 58 66, 80 88, 98 108 Z" fill="#e8c547" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M106 116 C 136 110, 162 86, 164 54 C 144 72, 122 92, 102 108 Z" fill="#e8c547" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M96 112 C 90 80, 94 50, 106 30 C 116 54, 114 86, 106 112 Z" fill="#f0d36a" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M92 112 C 86 140, 90 166, 100 178 C 110 166, 114 140, 108 112 Z" fill="#e8c547" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
-      <rect x="94" y="176" width="12" height="12" rx="2" fill="#6b4a2a" stroke="#1c1b18" stroke-width="3"/>
-      <circle cx="62" cy="70" r="3.5" fill="#8a5a20"/><circle cx="140" cy="82" r="4" fill="#8a5a20"/><circle cx="102" cy="146" r="3" fill="#8a5a20"/>
+      <path d="M94 116 C 64 110, 40 84, 40 48 C 58 66, 80 88, 98 108 Z" fill="#ebe5d8" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M106 116 C 136 110, 162 86, 164 54 C 144 72, 122 92, 102 108 Z" fill="#ebe5d8" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M96 112 C 90 80, 94 50, 106 30 C 116 54, 114 86, 106 112 Z" fill="#ebe5d8" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M92 112 C 86 140, 90 166, 100 178 C 110 166, 114 140, 108 112 Z" fill="#ebe5d8" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="94" y="176" width="12" height="12" rx="2" fill="#1c1b18" stroke="#1c1b18" stroke-width="3"/>
+      <circle cx="62" cy="70" r="3.5" fill="#1c1b18"/><circle cx="140" cy="82" r="4" fill="#1c1b18"/><circle cx="102" cy="146" r="3" fill="#1c1b18"/>
     </symbol>
 
     <!-- 9. Чёрный мешок времён забастовки -->
     <symbol id="o-sac" viewBox="0 0 200 200">
-      <path d="M84 66 C 64 44, 74 26, 92 40 M116 66 C 136 44, 126 26, 108 40" fill="#2a2925" stroke="#1c1b18" stroke-width="4" stroke-linecap="round"/>
-      <path d="M78 70 C 44 92, 34 150, 56 178 H144 C 166 150, 156 92, 122 70 C 112 62, 88 62, 78 70 Z" fill="#2a2925" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M84 66 C 64 44, 74 26, 92 40 M116 66 C 136 44, 126 26, 108 40" fill="#1c1b18" stroke="#1c1b18" stroke-width="4" stroke-linecap="round"/>
+      <path d="M78 70 C 44 92, 34 150, 56 178 H144 C 166 150, 156 92, 122 70 C 112 62, 88 62, 78 70 Z" fill="#1c1b18" stroke="#1c1b18" stroke-width="4" stroke-linejoin="round"/>
       <path d="M80 74 C 90 80, 110 80, 120 74" fill="none" stroke="#1c1b18" stroke-width="6" stroke-linecap="round"/>
-      <path d="M66 110 C 60 130, 62 150, 70 164 M128 96 C 136 110, 138 124, 136 136" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+      <path d="M66 110 C 60 130, 62 150, 70 164 M128 96 C 136 110, 138 124, 136 136" fill="none" stroke="#fdfcf7" stroke-width="4" stroke-linecap="round" opacity=".45"/>
       <g transform="rotate(-10 112 132)">
         <rect x="84" y="118" width="64" height="30" fill="#fdfcf7" stroke="#1c1b18" stroke-width="3"/>
-        <text x="116" y="139" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="15" fill="#cf3b2c">10 000 t</text>
+        <text x="116" y="139" text-anchor="middle" font-family="Literata, Georgia, serif" font-weight="700" font-size="15" fill="#cf3b2c">10 000 t</text>
       </g>
     </symbol>
 
     <!-- 10. Прозрачный пакет с «глазом» -->
     <symbol id="o-seethrough" viewBox="0 0 200 200">
-      <path d="M58 60 C 52 110, 60 150, 76 176 H124 C 140 150, 148 110, 142 60 Z" fill="#dfe6ea" fill-opacity=".7" stroke="#1c1b18" stroke-width="3"/>
+      <path d="M58 60 C 52 110, 60 150, 76 176 H124 C 140 150, 148 110, 142 60 Z" fill="#ebe5d8" fill-opacity=".7" stroke="#1c1b18" stroke-width="3"/>
       <path d="M50 58 C 46 110, 58 150, 72 178 M150 58 C 154 110, 142 150, 128 178 M80 62 C 76 110, 82 150, 88 178 M120 62 C 124 110, 118 150, 112 178" fill="none" stroke="#1c1b18" stroke-width="4" stroke-linecap="round"/>
       <ellipse cx="100" cy="58" rx="52" ry="12" fill="none" stroke="#1c1b18" stroke-width="6"/>
       <ellipse cx="100" cy="178" rx="28" ry="6" fill="none" stroke="#1c1b18" stroke-width="4"/>
@@ -199,7 +207,6 @@
             <h1 data-i18n="curious.h1">curious <span class="pos">adj.</span></h1>
             <p class="page-head__def" data-i18n="curious.def"><b>1.</b>Eager to know what is inside things. Especially bins.</p>
           </div>
-          <p class="page-head__note" data-i18n="curious.note">tap the bin and pull something out ↓</p>
         </div>
         <hr class="page-head__rule" />
       </div>
@@ -241,9 +248,9 @@
 <g class="bin-item" data-id="o-tapis" transform="translate(502.0 972.0) rotate(-4 50.0 50.0)"><use href="#o-tapis" width="100" height="100"/></g>
 <g class="bin-item" data-id="o-seethrough" transform="translate(463.0 1041.0) rotate(0 37.0 37.0)"><use href="#o-seethrough" width="74" height="74"/></g>
                   </g>
-                  <path d="M411.0,652.0 L409.0,663.8 L406.1,675.5 L402.4,687.2 L398.4,699.0 L394.4,710.8 L390.7,722.5 L387.5,734.2 L385.1,746.0 L383.9,757.8 L384.0,769.5 L385.0,781.2 L386.4,793.0 L388.1,804.8 L389.9,816.5 L391.7,828.2 L393.5,840.0 L395.1,851.8 L396.5,863.5 L397.4,875.2 L397.9,887.0 L398.7,898.8 L400.3,910.5 L402.5,922.2 L404.9,934.0 L407.4,945.8 L409.6,957.5 L411.5,969.2 L412.8,981.0 L413.2,992.8 L412.6,1004.5 L412.7,1016.2 L415.3,1028.0 L419.7,1039.8 L425.5,1051.5 L432.1,1063.2 L439.0,1075.0 L445.7,1086.8 L451.5,1098.5 L456.0,1110.2 L458.4,1122.0 Q540,1150 619.1,1122.0 L621.5,1110.2 L625.8,1098.5 L631.5,1086.8 L638.0,1075.0 L644.7,1063.2 L651.1,1051.5 L656.7,1039.8 L661.0,1028.0 L663.4,1016.2 L663.6,1004.5 L663.0,992.8 L663.4,981.0 L664.6,969.2 L666.4,957.5 L668.7,945.8 L671.1,934.0 L673.4,922.2 L675.5,910.5 L677.0,898.8 L677.8,887.0 L678.3,875.2 L679.2,863.5 L680.5,851.8 L682.1,840.0 L683.8,828.2 L685.6,816.5 L687.3,804.8 L689.0,793.0 L690.3,781.2 L691.3,769.5 L691.4,757.8 L690.2,746.0 L688.0,734.2 L684.9,722.5 L681.2,710.8 L677.3,699.0 L673.5,687.2 L669.9,675.5 L667.0,663.8 L665.1,652.0 Z" fill="#dfe6ea" fill-opacity=".28" stroke="#1c1b18" stroke-width="2.5" stroke-opacity=".5"/>
+                  <path d="M411.0,652.0 L409.0,663.8 L406.1,675.5 L402.4,687.2 L398.4,699.0 L394.4,710.8 L390.7,722.5 L387.5,734.2 L385.1,746.0 L383.9,757.8 L384.0,769.5 L385.0,781.2 L386.4,793.0 L388.1,804.8 L389.9,816.5 L391.7,828.2 L393.5,840.0 L395.1,851.8 L396.5,863.5 L397.4,875.2 L397.9,887.0 L398.7,898.8 L400.3,910.5 L402.5,922.2 L404.9,934.0 L407.4,945.8 L409.6,957.5 L411.5,969.2 L412.8,981.0 L413.2,992.8 L412.6,1004.5 L412.7,1016.2 L415.3,1028.0 L419.7,1039.8 L425.5,1051.5 L432.1,1063.2 L439.0,1075.0 L445.7,1086.8 L451.5,1098.5 L456.0,1110.2 L458.4,1122.0 Q540,1150 619.1,1122.0 L621.5,1110.2 L625.8,1098.5 L631.5,1086.8 L638.0,1075.0 L644.7,1063.2 L651.1,1051.5 L656.7,1039.8 L661.0,1028.0 L663.4,1016.2 L663.6,1004.5 L663.0,992.8 L663.4,981.0 L664.6,969.2 L666.4,957.5 L668.7,945.8 L671.1,934.0 L673.4,922.2 L675.5,910.5 L677.0,898.8 L677.8,887.0 L678.3,875.2 L679.2,863.5 L680.5,851.8 L682.1,840.0 L683.8,828.2 L685.6,816.5 L687.3,804.8 L689.0,793.0 L690.3,781.2 L691.3,769.5 L691.4,757.8 L690.2,746.0 L688.0,734.2 L684.9,722.5 L681.2,710.8 L677.3,699.0 L673.5,687.2 L669.9,675.5 L667.0,663.8 L665.1,652.0 Z" fill="#ebe5d8" fill-opacity=".28" stroke="#1c1b18" stroke-width="2.5" stroke-opacity=".5"/>
                   <path d="M384 640 C 380 664, 392 676, 404 686 C 412 668, 426 670, 436 690 C 446 672, 462 674, 474 694 C 486 676, 502 678, 514 696 C 528 676, 548 678, 560 696 C 572 678, 590 676, 602 694 C 614 674, 632 674, 642 690 C 654 670, 668 670, 678 684 C 690 672, 698 662, 694 642"
-                        fill="#dfe6ea" fill-opacity=".75" stroke="#1c1b18" stroke-width="2.5"/>
+                        fill="#ebe5d8" fill-opacity=".75" stroke="#1c1b18" stroke-width="2.5"/>
                   <g fill="none" stroke="#1c1b18" stroke-width="4.2">
                     <path d="M553.5,669.9 L553.5,681.8 L553.7,693.9 L554.0,706.2 L554.3,718.7 L554.7,731.2 L555.0,743.7 L555.3,756.2 L555.6,768.5 L555.8,780.7 L555.8,792.6 L555.8,804.3 L555.8,816.0 L555.7,827.6 L555.7,839.3 L555.6,850.9 L555.6,862.5 L555.5,874.2 L555.5,885.8 L555.5,897.5 L555.5,909.3 L555.4,920.9 L555.2,932.2 L554.9,943.3 L554.6,954.4 L554.2,965.3 L553.9,976.3 L553.6,987.3 L553.3,998.4 L553.1,1009.8 L553.0,1021.4 L552.9,1032.8 L552.5,1043.8 L552.0,1054.4 L551.4,1064.7 L550.7,1074.9 L549.9,1085.0 L549.3,1095.4 L548.8,1105.9 L548.4,1116.9 L548.3,1128.3"/>
 <path d="M603.8,667.2 L604.1,679.0 L604.9,691.1 L606.2,703.4 L607.7,715.8 L609.3,728.3 L610.9,740.7 L612.4,753.1 L613.7,765.4 L614.5,777.5 L614.8,789.4 L614.8,801.1 L614.6,812.8 L614.4,824.5 L614.2,836.1 L614.0,847.7 L613.7,859.4 L613.5,871.0 L613.3,882.7 L613.2,894.4 L613.1,906.1 L612.8,917.8 L611.9,929.1 L610.6,940.3 L609.1,951.4 L607.4,962.4 L605.7,973.5 L604.1,984.6 L602.8,995.8 L602.0,1007.1 L601.6,1018.7 L601.0,1030.2 L599.3,1041.3 L596.8,1051.9 L593.7,1062.4 L590.4,1072.7 L587.0,1083.0 L584.0,1093.5 L581.5,1104.2 L579.7,1115.2 L579.1,1126.7"/>

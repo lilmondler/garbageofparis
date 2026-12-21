@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /studio.html
+Disallow: /backstage.html
+
+Sitemap: https://garbageofparis.fr/sitemap.xml

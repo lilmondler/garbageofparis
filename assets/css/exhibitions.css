@@ -157,7 +157,7 @@
   padding: 1.2rem clamp(1.2rem, 3vw, 2rem) 1.6rem;
   background:
     linear-gradient(var(--red), var(--red)) 0 3.4rem / 100% 1.5px no-repeat,
-    repeating-linear-gradient(var(--card) 0 2.1rem, #dfe6ef 2.1rem calc(2.1rem + 1px)) 0 3.4rem / 100% 100% no-repeat,
+    repeating-linear-gradient(var(--card) 0 2.1rem, rgba(35, 63, 143, 0.13) 2.1rem calc(2.1rem + 1px)) 0 3.4rem / 100% 100% no-repeat,
     var(--card);
   box-shadow: var(--shadow);
   transform: rotate(-0.5deg);
@@ -207,23 +207,6 @@
   line-height: 1.2;
   color: var(--blue);
   transform: rotate(-0.6deg);
-}
-
-.fiche__stamp {
-  position: absolute;
-  right: clamp(0.8rem, 3vw, 2rem);
-  bottom: -1rem;
-  font-family: var(--font-type);
-  font-weight: 700;
-  font-size: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--red);
-  background: var(--card);
-  border: 2px solid var(--red);
-  border-radius: 4px;
-  padding: 0.25rem 0.7rem;
-  transform: rotate(6deg);
 }
 
 /* ---------- приглашение и контакт ---------- */
@@ -277,7 +260,6 @@
   color: var(--grey);
 }
 
-.exh-contact .signature { margin-top: 1rem; }
 
 /* ---------- адаптивность ---------- */
 
@@ -299,4 +281,21 @@
   .chapter__photos .polaroid { padding: 0.5rem 0.5rem 0; }
   .chapter__photos .polaroid__note { font-size: 1.2rem; min-height: 2.8rem; }
   .chapter__photos .find__tag { gap: 0 0.5rem; }
+  /* третья фотография главы — по центру, а не сиротой слева */
+  .chapter__photos > :nth-child(3):last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.5rem);
+  }
+}
+
+
+/* Название серии над рабочим названием выставки */
+.exh-hero__series {
+  display: block;
+  margin-bottom: 0.35em;
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
 }

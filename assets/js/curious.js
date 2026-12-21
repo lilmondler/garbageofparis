@@ -379,7 +379,7 @@
 
   function confetti() {
     if (reduceMotion() || !document.body.animate) return;
-    const colors = ['#cf3b2c', '#233f8f', '#fdfcf7', '#e8c547', '#1c1b18'];
+    const colors = ['#cf3b2c', '#233f8f', '#fdfcf7', '#1c1b18'];
     for (let i = 0; i < 40; i++) {
       const bit = document.createElement('span');
       bit.className = 'confetti-bit';

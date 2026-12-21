@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{var t=localStorage.getItem('gop-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <title data-i18n="manifesto.title">Manifesto — Garbage of Paris</title>
   <meta name="description" data-i18n-content="manifesto.desc" content="On garbage as cultural object. A manifesto about waste, urban traces, and material culture in Paris." />
-  <meta name="theme-color" content="#f5f1e9" />
+  <meta name="theme-color" content="#f7f4ee" />
 
   <!-- Превью ссылки в соцсетях и мессенджерах -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://garbageofparis.fr/manifesto.html" />
   <meta property="og:site_name" content="Garbage of Paris" />
   <meta property="og:title" content="Manifesto — Garbage of Paris" />
   <meta property="og:description" content="On garbage as cultural object. A manifesto about waste, urban traces, and material culture in Paris." />
@@ -17,9 +19,11 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <link rel="canonical" href="https://garbageofparis.fr/manifesto.html" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 
-  <!-- Шрифты: Literata (заголовки и текст) + Caveat (рукописные пометки) + Courier Prime (бирки).
+  <!-- Шрифты: Literata (заголовки, текст, бирки) + Caveat (рукописные пометки) — два шрифта.
        Файлы лежат в assets/fonts — без Google Fonts. -->
   <link rel="preload" href="assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -58,6 +62,7 @@
             <li><a href="exhibitions.html" data-i18n="nav.exhibitions">exhibitions</a></li>
           </ul>
         </li>
+        <li class="nav-theme"><button type="button" data-theme-toggle aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><span data-i18n="theme.label">dark theme</span></button></li>
       </ul>
       <!-- Переключатель языка (переводы — в assets/js/i18n.js) -->
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.aria" hidden>
@@ -65,6 +70,9 @@
         <button type="button" data-set-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">fr</button>
         <button type="button" data-set-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">ru</button>
       </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme" data-i18n-aria="theme.dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      </button>
     </nav>
   </header>
 

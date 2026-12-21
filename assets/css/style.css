@@ -53,7 +53,7 @@
   /* Шрифты */
   --font-serif: 'Literata', Georgia, 'Times New Roman', serif;
   --font-hand:  'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
-  --font-type:  'Courier Prime', 'PT Mono', 'Courier New', Courier, monospace; /* PT Mono — только для кириллицы */
+  --font-type:  var(--font-serif); /* бирки, даты, номера — тем же Literata: на сайте два шрифта */
 
   /* Размеры */
   --text-xs:   0.78rem;
@@ -401,6 +401,7 @@ p + p { margin-top: 1em; }
   color: var(--blue);
   padding: 0.2rem 0.4rem;
   margin-right: -0.4rem;
+  white-space: nowrap;
 }
 
 .nav-toggle__close { display: none; }
@@ -595,18 +596,6 @@ p + p { margin-top: 1em; }
 
 .entry-hero .actions { margin-top: 1.6rem; }
 
-.signature {
-  display: inline-block;
-  margin-top: clamp(2rem, 5vw, 3.5rem);
-  font-family: var(--font-hand);
-  font-weight: 700;
-  font-size: 2.1rem;
-  line-height: 1;
-  color: var(--blue);
-  padding-bottom: 0.3rem;
-  background: var(--scribble-red) no-repeat left bottom / 100% 0.45em;
-}
-
 .entry-hero__photo {
   justify-self: center;
   width: min(100%, 440px);
@@ -766,7 +755,7 @@ p + p { margin-top: 1em; }
   padding: 1.4rem 1.5rem 1.5rem;
   background:
     linear-gradient(var(--red), var(--red)) 0 3.4rem / 100% 1.5px no-repeat,
-    repeating-linear-gradient(var(--card) 0 1.85rem, #dfe6ef 1.85rem calc(1.85rem + 1px)) 0 3.4rem / 100% 100% no-repeat,
+    repeating-linear-gradient(var(--card) 0 1.85rem, rgba(35, 63, 143, 0.13) 1.85rem calc(1.85rem + 1px)) 0 3.4rem / 100% 100% no-repeat,
     var(--card);
   box-shadow: var(--shadow);
   transform: rotate(var(--tilt, 0deg));
@@ -993,17 +982,6 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   margin-right: 0.3em;
 }
 
-.page-head__note {
-  justify-self: end;
-  max-width: 22rem;
-  font-family: var(--font-hand);
-  font-weight: 700;
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-  line-height: 1.15;
-  color: var(--blue);
-  transform: rotate(-2.5deg);
-}
-
 .page-head__rule {
   margin-top: var(--space-md);
   border: none;
@@ -1133,7 +1111,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 .lb-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(24, 22, 18, 0.93);
+  background: rgba(28, 27, 24, 0.94);
   cursor: zoom-out;
 }
 
@@ -1149,7 +1127,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   padding: 0.8rem 1.25rem;
   font-family: var(--font-type);
   font-size: var(--text-sm);
-  color: #b7b0a2;
+  color: rgba(245, 241, 233, 0.7);
 }
 
 .lb-close,
@@ -1166,7 +1144,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 
 .lb-close:hover,
 .lb-prev:hover,
-.lb-next:hover { color: #f0b9b2; }
+.lb-next:hover { color: var(--paper); }
 
 .lb-prev,
 .lb-next {
@@ -1227,7 +1205,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 
 .lb-caption {
   font-style: italic;
-  color: #ece6da;
+  color: var(--paper);
   font-size: var(--text-base);
 }
 
@@ -1235,7 +1213,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   margin-top: 0.2rem !important;
   font-family: var(--font-type);
   font-size: var(--text-xs);
-  color: #a9a294;
+  color: rgba(245, 241, 233, 0.6);
   white-space: pre-wrap;
 }
 
@@ -1479,35 +1457,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 .about-sidebar .polaroid:hover { transform: rotate(var(--tilt, 0deg)); }
 .about-sidebar .polaroid__photo { aspect-ratio: 4 / 5; }
 
-.about-card {
-  margin-top: 2.2rem;
-  padding: 1.1rem 1.3rem 1.2rem;
-  background: var(--card);
-  box-shadow: var(--shadow);
-  font-family: var(--font-type);
-  font-size: var(--text-sm);
-  color: var(--ink-2);
-  transform: rotate(1deg);
-}
 
-.about-card__row { display: flex; gap: 0.6rem; }
-.about-card__row + .about-card__row { margin-top: 0.25rem; }
-.about-card__row b { min-width: 4.5rem; color: var(--grey); font-weight: 400; }
-
-.about-card__links {
-  display: flex;
-  gap: 1.4rem;
-  margin-top: 0.9rem;
-}
-
-.about-card__links a {
-  font-family: var(--font-hand);
-  font-weight: 700;
-  font-size: 1.45rem;
-  color: var(--blue);
-}
-
-.about-card__links a:hover { color: var(--red); }
 
 .about-content h3 {
   display: flex;
@@ -1737,6 +1687,12 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   .nav-toggle { font-size: 1.35rem; }
 }
 
+/* 340px и уже: вместо «закрыть ×» только крестик (подпись остаётся в aria-label) */
+@media (max-width: 340px) {
+  .nav-toggle[aria-expanded="true"] .nav-toggle__close { font-size: 0; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__close::after { content: '×'; font-size: 1.9rem; }
+}
+
 @media (max-width: 1024px) {
   .entry-hero__grid { grid-template-columns: 1fr; }
   .entry-hero__photo { width: min(100%, 380px); margin-top: var(--space-md); }
@@ -1755,14 +1711,12 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
     gap: var(--space-md);
     align-items: center;
   }
-  .about-card { margin-top: 0; }
 }
 
 @media (max-width: 768px) {
   :root { --header-h: 58px; }
 
   .page-head__grid { grid-template-columns: 1fr; }
-  .page-head__note,
   .manifesto-lang-toggle { justify-self: start; }
 
   .gallery-toolbar { flex-direction: column; gap: var(--space-sm); }
@@ -1886,8 +1840,6 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   gap: 0.6rem clamp(1.5rem, 5vw, 4rem);
   align-items: end;
   padding: clamp(1.5rem, 4vw, 2.8rem);
-  background: var(--ink);
-  color: var(--paper);
   box-shadow: var(--shadow);
   transform: rotate(-0.5deg);
   transition: transform 0.35s var(--ease-out);
@@ -1899,7 +1851,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   grid-area: kicker;
   font-family: var(--font-type);
   font-size: var(--text-xs);
-  color: #e5513f;
+  color: var(--red);
 }
 
 .eco-teaser__word {
@@ -1910,7 +1862,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   letter-spacing: -0.04em;
 }
 
-.eco-teaser__word .pos { color: #a9a294; font-size: 0.32em; letter-spacing: 0; }
+.eco-teaser__word .pos { color: var(--grey); font-size: 0.32em; letter-spacing: 0; }
 
 /* живой счётчик в плашке (считает initLiveWaste в main.js) */
 .eco-teaser__live {
@@ -1924,7 +1876,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   font-weight: 700;
   font-size: 1.45rem;
   line-height: 1.1;
-  color: #e5513f;
+  color: var(--red);
 }
 
 .eco-teaser__lead::before {
@@ -1934,7 +1886,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   height: 0.5em;
   margin-right: 0.45em;
   border-radius: 50%;
-  background: #e5513f;
+  background: var(--red);
   vertical-align: 0.08em;
   animation: eco-blink 1.2s ease-in-out infinite;
 }
@@ -1950,7 +1902,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .eco-teaser__unit {
@@ -1958,14 +1910,14 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   font-weight: 700;
   font-size: 0.45em;
   letter-spacing: 0;
-  color: #9bb0f0;
+  color: var(--blue);
 }
 
 .eco-teaser__text {
   grid-area: text;
   font-size: var(--text-md);
   line-height: 1.55;
-  color: #d8d2c4;
+  color: var(--ink-2);
 }
 
 .eco-teaser__link {
@@ -1974,7 +1926,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   font-family: var(--font-hand);
   font-weight: 700;
   font-size: 1.7rem;
-  color: #9bb0f0;
+  color: var(--blue);
   padding-bottom: 0.3rem;
   background: var(--scribble-red) no-repeat left bottom / 100% 0.45em;
 }
@@ -2027,32 +1979,13 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 
 
 /* ============================================================
-   20. СВЕЖИЕ ДЕТАЛИ (немного, чтобы не спорить с фотографиями)
-   — подвал на крафтовой бумаге с рваным краем
-   — скрепка вместо скотча у части полароидов
-   — мазок маркера под номером раздела
+   20. ПОДВАЛ: лист бумаги потемнее, без украшений
    ============================================================ */
 
-/* --- Крафтовый подвал --- */
 .site-footer {
-  --kraft: #e9dfcb;
-  position: relative;
   border-top: 0;
-  background-color: var(--kraft);
-  background-image: var(--paper-grain), var(--paper-grain);
-  background-size: 220px 220px, 140px 140px;
-  margin-top: calc(var(--space-xl) + 14px);
-}
-
-.site-footer::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-  height: 14px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14V8l5-3 6 4 5-5 7 3 5-4 7 5 6-3 7 4 5-5 6 3 7-4 6 5 7-3 5 4 7-5 6 3 6-2 7 5 6-4 5 2v9z' fill='%23e9dfcb'/%3E%3C/svg%3E") repeat-x left bottom / 120px 14px;
-  pointer-events: none;
+  background-color: var(--paper-2);
+  background-image: var(--paper-grain);
 }
 
 .site-footer .pos,
@@ -2060,27 +1993,6 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 .site-footer .footer-def .struck { color: var(--ink-2); }
 .site-footer .footer-nav a { color: var(--ink); }
 
-/* --- Скрепка --- */
-.polaroid--clip::before {
-  top: -22px;
-  left: 14%;
-  width: 22px;
-  max-width: none;
-  height: 64px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='64' viewBox='0 0 22 64'%3E%3Cpath d='M15 22V52a5 5 0 0 1-10 0V9a7 7 0 0 1 14 0v46a9 9 0 0 1-18 0V18' fill='none' stroke='%23898b8f' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M15 22V52a5 5 0 0 1-10 0V9a7 7 0 0 1 14 0' fill='none' stroke='%23f2f2ef' stroke-width='.7' stroke-linecap='round' opacity='.8' transform='translate(-.6 -.4)'/%3E%3C/svg%3E") no-repeat center / contain;
-  box-shadow: none;
-  clip-path: none;
-  transform: rotate(-8deg);
-  filter: drop-shadow(1px 2px 1px rgba(40, 30, 10, 0.22));
-}
-
-/* --- Мазок маркера под номером раздела --- */
-.section-number {
-  width: fit-content;
-  padding: 0 0.35em;
-  margin-left: -0.35em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='20' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M2 11c14-3 30-4 48-3s33 1 47-2l1 8c-15 3-31 3-48 2S16 15 3 18z' fill='%23ecd27e' opacity='.8'/%3E%3C/svg%3E") no-repeat 0 85% / 100% 0.95em;
-}
 
 
 /* ============================================================
@@ -2090,25 +2002,36 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
    тонкие линии, мягкие тени, прозрачная шапка.
    ============================================================ */
 
-/* --- Шапка: тонкий лист кальки --- */
+/* --- Шапка: тонкий лист кальки ---
+   Размытие — на отдельном слое ::before. Если повесить backdrop-filter
+   на саму шапку, мобильное меню (position: fixed) сжимается до её размера
+   и выпадает на страницу без фона. */
 .site-header {
-  background-color: rgba(247, 244, 238, 0.82);
+  background: transparent;
+  border-bottom-color: var(--line);
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: color-mix(in srgb, var(--paper) 86%, transparent);
   -webkit-backdrop-filter: blur(10px) saturate(1.1);
           backdrop-filter: blur(10px) saturate(1.1);
-  border-bottom-color: rgba(216, 208, 192, 0.7);
 }
 
 /* --- Кнопки: бумажные ярлычки --- */
 .btn {
   border-width: 1px;
-  box-shadow: 2px 2px 0 rgba(28, 27, 24, 0.85);
+  box-shadow: 2px 2px 0 var(--ink);
 }
-.btn:hover  { box-shadow: 4px 4px 0 rgba(28, 27, 24, 0.85); }
-.btn:active { box-shadow: 1px 1px 0 rgba(28, 27, 24, 0.85); }
+.btn:hover  { box-shadow: 4px 4px 0 var(--ink); }
+.btn:active { box-shadow: 1px 1px 0 var(--ink); }
 
 .btn--ink {
-  background: #f1e6bd;           /* жёлтоватый ярлык, как старая этикетка */
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
   box-shadow: 2px 2px 0 var(--red);
 }
 .btn--ink:hover { box-shadow: 4px 4px 0 var(--red); }
@@ -2163,7 +2086,7 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   /* второй лист под первым — край выглядывает снизу справа */
   box-shadow:
     0 1px 1px rgba(40, 30, 10, 0.05),
-    7px 8px 0 -1px #efe9dc,
+    7px 8px 0 -1px var(--paper-2),
     7px 8px 1px 0 rgba(40, 30, 10, 0.1),
     0 18px 30px -18px rgba(40, 30, 10, 0.35);
   transform: rotate(-0.25deg);
@@ -2171,4 +2094,157 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 
 @media (max-width: 640px) {
   .manifesto-text { margin-left: calc(-0.4 * var(--gutter)); margin-right: calc(-0.4 * var(--gutter)); transform: none; }
+}
+
+
+/* ============================================================
+   22. ЧИСТОВИК: мелочи для аккуратного вида
+   ============================================================ */
+
+/* Часть речи («n. f.», «loc.») не отрывается от слова и не уезжает с отступом */
+.pos { white-space: nowrap; }
+.section-header h2 .pos,
+.usage h2 .pos { margin-left: 0; }
+
+
+/* ============================================================
+   23. ТЁМНАЯ ТЕМА
+   Страница — тёмный стол, а полароиды, чек, карточки и листы
+   остаются бумагой. Цвета те же три: чернила, красный, синий
+   (синий светлее, чтобы читался на тёмном).
+   Включается по системной настройке или кнопкой в шапке.
+   ============================================================ */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:   #1c1b18;
+  --paper-2: #24231f;
+  --card:    #2b2a25;
+  --ink:     #f2eee6;
+  --ink-2:   rgba(242, 238, 230, 0.84);
+  --grey:    rgba(242, 238, 230, 0.58);
+  --line:    rgba(242, 238, 230, 0.16);
+  --red:     #e0503f;
+  --blue:    #9db0ec;
+  --shadow:  0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 30px -16px rgba(0, 0, 0, 0.75);
+  --circle-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 50' preserveAspectRatio='none'%3E%3Cpath d='M66 5C34 2 7 10 4 24c-3 15 27 23 59 22 33-1 55-9 53-23C114 9 86 2 50 7' fill='none' stroke='%239db0ec' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --paper:   #1c1b18;
+  --paper-2: #24231f;
+  --card:    #2b2a25;
+  --ink:     #f2eee6;
+  --ink-2:   rgba(242, 238, 230, 0.84);
+  --grey:    rgba(242, 238, 230, 0.58);
+  --line:    rgba(242, 238, 230, 0.16);
+  --red:     #e0503f;
+  --blue:    #9db0ec;
+  --shadow:  0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 30px -16px rgba(0, 0, 0, 0.75);
+  --circle-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 50' preserveAspectRatio='none'%3E%3Cpath d='M66 5C34 2 7 10 4 24c-3 15 27 23 59 22 33-1 55-9 53-23C114 9 86 2 50 7' fill='none' stroke='%239db0ec' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+}
+
+/* бумажные предметы — светлые в любой теме */
+:root[data-theme="dark"] .polaroid,
+:root[data-theme="dark"] .receipt,
+:root[data-theme="dark"] .index-card,
+:root[data-theme="dark"] .eco-teaser,
+:root[data-theme="dark"] .live,
+:root[data-theme="dark"] .manifesto-text,
+:root[data-theme="dark"] .quiz-card__face,
+:root[data-theme="dark"] .promise-list,
+:root[data-theme="dark"] .fiche,
+:root[data-theme="dark"] .exh-contact,
+:root[data-theme="dark"] .studio-card,
+:root[data-theme="dark"] .fact-card,
+:root[data-theme="dark"] .timeline__slot,
+:root[data-theme="dark"] .dict-entry__thumb,
+:root[data-theme="dark"] #back-to-top,
+:root[data-theme="dark"] .lb-frame {
+  --paper:   #f7f4ee;
+  --paper-2: #ebe5d8;
+  --card:    #fdfcf7;
+  --ink:     #1c1b18;
+  --ink-2:   #3b3934;
+  --grey:    #7a756b;
+  --line:    #d8d0c0;
+  --red:     #cf3b2c;
+  --blue:    #233f8f;
+  --circle-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 50' preserveAspectRatio='none'%3E%3Cpath d='M66 5C34 2 7 10 4 24c-3 15 27 23 59 22 33-1 55-9 53-23C114 9 86 2 50 7' fill='none' stroke='%23233f8f' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .polaroid,
+  :root:not([data-theme="light"]) .receipt,
+  :root:not([data-theme="light"]) .index-card,
+  :root:not([data-theme="light"]) .eco-teaser,
+  :root:not([data-theme="light"]) .live,
+  :root:not([data-theme="light"]) .manifesto-text,
+  :root:not([data-theme="light"]) .quiz-card__face,
+  :root:not([data-theme="light"]) .promise-list,
+  :root:not([data-theme="light"]) .fiche,
+  :root:not([data-theme="light"]) .exh-contact,
+  :root:not([data-theme="light"]) .studio-card,
+  :root:not([data-theme="light"]) .fact-card,
+  :root:not([data-theme="light"]) .timeline__slot,
+  :root:not([data-theme="light"]) .dict-entry__thumb,
+  :root:not([data-theme="light"]) #back-to-top,
+  :root:not([data-theme="light"]) .lb-frame {
+  --paper:   #f7f4ee;
+  --paper-2: #ebe5d8;
+  --card:    #fdfcf7;
+  --ink:     #1c1b18;
+  --ink-2:   #3b3934;
+  --grey:    #7a756b;
+  --line:    #d8d0c0;
+  --red:     #cf3b2c;
+  --blue:    #233f8f;
+  --circle-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 50' preserveAspectRatio='none'%3E%3Cpath d='M66 5C34 2 7 10 4 24c-3 15 27 23 59 22 33-1 55-9 53-23C114 9 86 2 50 7' fill='none' stroke='%23233f8f' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  color: var(--ink);
+  }
+}
+
+/* рисунки, стоящие прямо на странице (урна, багеты), — негативом */
+:root[data-theme="dark"] .dig__bin svg,
+:root[data-theme="dark"] .baguettes { filter: invert(1) hue-rotate(180deg) brightness(1.05); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dig__bin svg,
+  :root:not([data-theme="light"]) .baguettes { filter: invert(1) hue-rotate(180deg) brightness(1.05); }
+}
+
+/* кнопка темы в шапке */
+.theme-toggle {
+  order: 2;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-left: 0.4rem;
+  color: var(--ink-2);
+  border-radius: 50%;
+  transition: color var(--ease), transform 0.3s var(--ease-out);
+}
+.theme-toggle:hover { color: var(--ink); transform: rotate(-20deg); }
+.theme-toggle svg { width: 1.25rem; height: 1.25rem; }
+
+/* пункт «тёмная тема» внутри мобильного меню; в шапке на телефоне кнопки нет */
+.nav-theme { display: none; }
+
+@media (max-width: 900px) {
+  .theme-toggle { display: none; }
+  .nav-theme { display: block; margin-top: 1.4rem; }
+  .nav-theme button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-hand);
+    font-weight: 600;
+    font-size: 1.75rem;
+    color: var(--grey);
+  }
+  .nav-theme button[aria-pressed="true"] { color: var(--blue); }
+  .nav-theme svg { width: 1.3rem; height: 1.3rem; }
 }

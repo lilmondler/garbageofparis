@@ -81,7 +81,7 @@ function photoNo(p) {
 // Наклон и скотч для полароидов — «случайные», но одинаковые при каждой загрузке
 const TILTS = [-2.2, 1.6, -0.8, 2.4, -1.6, 0.9, -2.6, 1.2];
 function tiltOf(i) { return TILTS[i % TILTS.length]; }
-function tapeOf(i) { return i % 5 === 3 ? 'clip' : ['left', 'center', 'right'][(i * 7 + 1) % 3]; }
+function tapeOf(i) { return ['left', 'center', 'right'][(i * 7 + 1) % 3]; }
 
 function safeSession(action, key, value) {
   try {
@@ -624,7 +624,7 @@ function initLiveWaste() {
 
   const format = n => {
     const lang = window.I18N ? I18N.lang : 'en';
-    try { return new Intl.NumberFormat(lang, { maximumFractionDigits: 0 }).format(n); }
+    try { return new Intl.NumberFormat(lang, { maximumFractionDigits: 0 }).format(n).replace(/\u202f/g, '\u00a0'); }
     catch (e) { return String(n); }
   };
   const start = performance.now();
@@ -650,10 +650,34 @@ function initLiveWaste() {
 }
 
 
+/* ---------- Тёмная тема: системная настройка или кнопка в шапке ---------- */
+function initTheme() {
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const isDark = () => root.getAttribute('data-theme') === 'dark' ||
+    (!root.hasAttribute('data-theme') && !!(media && media.matches));
+  const sync = () => {
+    const dark = isDark();
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => b.setAttribute('aria-pressed', String(dark)));
+    if (meta) meta.setAttribute('content', dark ? '#1c1b18' : '#f7f4ee');
+  };
+  document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('gop-theme', next); } catch (e) { /* приватный режим */ }
+      sync();
+    });
+  });
+  if (media && media.addEventListener) media.addEventListener('change', sync);
+  sync();
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   [
     initSplash, createLightbox, initMobileMenu, initGallery, initArchive,
-    initLatest, initStats, initBackToTop, initLangChange, initLiveWaste
+    initLatest, initStats, initBackToTop, initLangChange, initLiveWaste, initTheme
   ].forEach(fn => {
     try { fn(); } catch (err) { console.error(fn.name, err); }
   });

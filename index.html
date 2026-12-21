@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{var t=localStorage.getItem('gop-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <title data-i18n="index.title">Garbage of Paris — a visual sociology of waste</title>
   <meta name="description" data-i18n-content="index.desc" content="Garbage of Paris is a visual sociology project about waste, urban traces, and everyday life in Paris. Photography by Snezhana." />
-  <meta name="theme-color" content="#f5f1e9" />
+  <meta name="theme-color" content="#f7f4ee" />
 
   <!-- Превью ссылки в соцсетях и мессенджерах -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://garbageofparis.fr/" />
   <meta property="og:site_name" content="Garbage of Paris" />
   <meta property="og:title" content="Garbage of Paris — a visual sociology of waste" />
   <meta property="og:description" content="Garbage of Paris is a visual sociology project about waste, urban traces, and everyday life in Paris. Photography by Snezhana." />
@@ -17,9 +19,11 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <link rel="canonical" href="https://garbageofparis.fr/" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 
-  <!-- Шрифты: Literata (заголовки и текст) + Caveat (рукописные пометки) + Courier Prime (бирки).
+  <!-- Шрифты: Literata (заголовки, текст, бирки) + Caveat (рукописные пометки) — два шрифта.
        Файлы лежат в assets/fonts — без Google Fonts. -->
   <link rel="preload" href="assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -58,6 +62,7 @@
             <li><a href="exhibitions.html" data-i18n="nav.exhibitions">exhibitions</a></li>
           </ul>
         </li>
+        <li class="nav-theme"><button type="button" data-theme-toggle aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><span data-i18n="theme.label">dark theme</span></button></li>
       </ul>
       <!-- Переключатель языка (переводы — в assets/js/i18n.js) -->
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.aria" hidden>
@@ -65,6 +70,9 @@
         <button type="button" data-set-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">fr</button>
         <button type="button" data-set-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">ru</button>
       </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme" data-i18n-aria="theme.dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      </button>
     </nav>
   </header>
 
@@ -101,7 +109,6 @@
               <a href="manifesto.html" class="hand-link" data-i18n="index.read">read the manifesto</a>
             </div>
 
-            <p class="signature" data-i18n="index.signature">Snezhana</p>
           </div>
 
           <!--
@@ -120,7 +127,7 @@
                   onerror="this.parentElement.classList.add('is-missing'); this.remove();"
                 />
               </span>
-              <figcaption class="polaroid__note">left at the door, Paris</figcaption>
+              <figcaption class="polaroid__note" data-i18n="index.hero.caption">left at the door, Paris</figcaption>
             </figure>
           </div>
 
@@ -155,16 +162,11 @@
           <!-- Чек: цифры считаются автоматически из data.js -->
           <aside class="receipt" aria-label="The archive in numbers" data-i18n-aria="index.receipt.aria">
             <p class="receipt__title">Garbage of Paris</p>
-            <p class="receipt__sub" data-i18n="index.receipt.sub">inventory · rue de partout</p>
             <hr class="receipt__rule" />
             <p class="receipt__row"><span data-i18n="index.receipt.photos">photographs</span><b id="stat-photos">—</b></p>
             <p class="receipt__row"><span data-i18n="index.receipt.places">places</span><b id="stat-places">—</b></p>
             <p class="receipt__row"><span data-i18n="index.receipt.cats">categories</span><b id="stat-categories">—</b></p>
             <p class="receipt__row"><span data-i18n="index.receipt.latest">last find</span><b id="stat-latest">—</b></p>
-            <hr class="receipt__rule" />
-            <p class="receipt__row receipt__total"><span data-i18n="index.receipt.total">total paid</span><b>0,00 €</b></p>
-            <p class="receipt__thanks" data-i18n="index.receipt.thanks">merci · no refunds · no returns</p>
-            <span class="receipt__stamp" aria-hidden="true" data-i18n="index.receipt.stamp">free!</span>
           </aside>
 
         </div>
@@ -210,31 +212,31 @@
         <div class="index-cards">
 
           <a class="index-card" href="gallery.html">
-            <span class="index-card__head"><span>§ 03</span><span>GOP-GAL</span></span>
+            <span class="index-card__head"><span>§ 03</span></span>
             <h3 data-i18n="nav.gallery">gallery</h3>
             <p data-i18n="index.card.gallery">All photographs, filterable by year and category.</p>
             <span class="hand-link" data-i18n="index.card.open">open →</span>
           </a>
 
           <a class="index-card" href="archive.html">
-            <span class="index-card__head"><span>§ 04</span><span>GOP-ARC</span></span>
+            <span class="index-card__head"><span>§ 04</span></span>
             <h3 data-i18n="nav.archive">archive</h3>
             <p data-i18n="index.card.archive">Every find, indexed by year. A dictionary of the street.</p>
             <span class="hand-link" data-i18n="index.card.open">open →</span>
           </a>
 
-          <a class="index-card" href="curious.html">
-            <span class="index-card__head"><span>§ 07</span><span>GOP-CUR</span></span>
-            <h3 data-i18n="nav.curious">curious</h3>
-            <p data-i18n="index.card.curious">Dig in a Paris bin and learn where rubbish comes from. Fun for kids.</p>
-            <span class="hand-link" data-i18n="index.card.play">play →</span>
+          <a class="index-card" href="manifesto.html">
+            <span class="index-card__head"><span>§ 05</span></span>
+            <h3 data-i18n="nav.manifesto">manifesto</h3>
+            <p data-i18n="index.card.manifesto">Why rubbish deserves a closer look.</p>
+            <span class="hand-link" data-i18n="index.card.read">read →</span>
           </a>
 
-          <a class="index-card" href="manifesto.html">
-            <span class="index-card__head"><span>§ 05</span><span>GOP-MAN</span></span>
-            <h3 data-i18n="nav.manifesto">manifesto</h3>
-            <p data-i18n="index.card.manifesto">If you want to know more. In English, en français and по-русски.</p>
-            <span class="hand-link" data-i18n="index.card.read">read →</span>
+          <a class="index-card" href="exhibitions.html">
+            <span class="index-card__head"><span>§ 10</span></span>
+            <h3 data-i18n="nav.exhibitions">exhibitions</h3>
+            <p data-i18n="index.card.exhibitions">A proposal for a photography exhibition in Paris, for venues and curators.</p>
+            <span class="hand-link" data-i18n="index.card.open">open →</span>
           </a>
 
         </div>
