@@ -299,4 +299,21 @@
   .chapter__photos .polaroid { padding: 0.5rem 0.5rem 0; }
   .chapter__photos .polaroid__note { font-size: 1.2rem; min-height: 2.8rem; }
   .chapter__photos .find__tag { gap: 0 0.5rem; }
+  /* третья фотография главы — по центру, а не сиротой слева */
+  .chapter__photos > :nth-child(3):last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.5rem);
+  }
+}
+
+
+/* Название серии над рабочим названием выставки */
+.exh-hero__series {
+  display: block;
+  margin-bottom: 0.35em;
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
 }

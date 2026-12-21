@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>OG — exhibitions</title>
+  <meta name="robots" content="noindex" />
+  <!-- Исходник картинки-превью для exhibitions.html (brand/og-exhibitions.png, 1200×630).
+       Чтобы пересобрать: открыть страницу в браузере с окном 1200×630 и сделать скриншот. -->
+  <link rel="stylesheet" href="../assets/css/fonts.css" />
+  <style>
+    :root {
+      --paper: #f7f4ee; --card: #fdfcf7; --ink: #1c1b18; --ink-2: #3b3934;
+      --grey: #7a756b; --blue: #233f8f; --red: #cf3b2c; --tape: rgba(231, 220, 182, 0.9);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Literata', Georgia, serif;
+      display: grid;
+      grid-template-columns: 1fr 430px;
+      gap: 48px;
+      align-items: center;
+      padding: 0 64px 0 72px;
+    }
+    .label {
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      font-size: 19px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .series {
+      margin-top: 26px;
+      font-weight: 600;
+      font-size: 34px;
+      color: var(--ink-2);
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      margin-top: 8px;
+      font-weight: 780;
+      font-size: 70px;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+    .hand {
+      margin-top: 30px;
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: 36px;
+      color: var(--blue);
+      transform: rotate(-1.5deg);
+      transform-origin: left center;
+    }
+    .url {
+      margin-top: 34px;
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      font-size: 20px;
+      color: var(--grey);
+    }
+    .polaroid {
+      position: relative;
+      background: var(--card);
+      padding: 18px 18px 0;
+      box-shadow: 0 1px 1px rgba(40, 30, 10, 0.06), 0 22px 36px -18px rgba(40, 30, 10, 0.4);
+      transform: rotate(2.5deg);
+    }
+    .polaroid::before {
+      content: '';
+      position: absolute;
+      top: -16px; left: 50%;
+      width: 150px; height: 32px;
+      background: var(--tape);
+      transform: translateX(-50%) rotate(-3deg);
+      clip-path: polygon(3% 0, 97% 4%, 100% 22%, 97% 45%, 100% 70%, 96% 100%, 2% 96%, 0 74%, 3% 50%, 0 26%);
+    }
+    .polaroid img { display: block; width: 100%; height: 370px; object-fit: cover; }
+    .polaroid p {
+      padding: 14px 0 18px;
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: 30px;
+      color: var(--blue);
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <p class="label">Proposition d’exposition · Paris</p>
+    <p class="series">Garbage of Paris</p>
+    <h1>Ce que la ville ne veut pas voir</h1>
+    <p class="hand">une sociologie visuelle des déchets</p>
+    <p class="url">garbageofparis.fr</p>
+  </div>
+  <figure class="polaroid">
+    <img src="../assets/img/gallery/2026-10-18_decay-2.jpg" alt="" />
+    <p>Decay 2 · 18.10.2026</p>
+  </figure>
+</body>
+</html>

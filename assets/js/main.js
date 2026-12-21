@@ -624,7 +624,7 @@ function initLiveWaste() {
 
   const format = n => {
     const lang = window.I18N ? I18N.lang : 'en';
-    try { return new Intl.NumberFormat(lang, { maximumFractionDigits: 0 }).format(n); }
+    try { return new Intl.NumberFormat(lang, { maximumFractionDigits: 0 }).format(n).replace(/\u202f/g, '\u00a0'); }
     catch (e) { return String(n); }
   };
   const start = performance.now();

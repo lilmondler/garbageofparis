@@ -2030,7 +2030,6 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
    20. СВЕЖИЕ ДЕТАЛИ (немного, чтобы не спорить с фотографиями)
    — подвал на крафтовой бумаге с рваным краем
    — скрепка вместо скотча у части полароидов
-   — мазок маркера под номером раздела
    ============================================================ */
 
 /* --- Крафтовый подвал --- */
@@ -2074,13 +2073,6 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
   filter: drop-shadow(1px 2px 1px rgba(40, 30, 10, 0.22));
 }
 
-/* --- Мазок маркера под номером раздела --- */
-.section-number {
-  width: fit-content;
-  padding: 0 0.35em;
-  margin-left: -0.35em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='20' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M2 11c14-3 30-4 48-3s33 1 47-2l1 8c-15 3-31 3-48 2S16 15 3 18z' fill='%23ecd27e' opacity='.8'/%3E%3C/svg%3E") no-repeat 0 85% / 100% 0.95em;
-}
 
 
 /* ============================================================
@@ -2172,3 +2164,13 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 @media (max-width: 640px) {
   .manifesto-text { margin-left: calc(-0.4 * var(--gutter)); margin-right: calc(-0.4 * var(--gutter)); transform: none; }
 }
+
+
+/* ============================================================
+   22. ЧИСТОВИК: мелочи для аккуратного вида
+   ============================================================ */
+
+/* Часть речи («n. f.», «loc.») не отрывается от слова и не уезжает с отступом */
+.pos { white-space: nowrap; }
+.section-header h2 .pos,
+.usage h2 .pos { margin-left: 0; }
