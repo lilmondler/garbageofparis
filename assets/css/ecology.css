@@ -10,15 +10,12 @@
 .live {
   position: relative;
   text-align: center;
-  padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 3rem);
-  background: var(--ink);
-  color: var(--paper);
-  box-shadow: var(--shadow);
-  transform: rotate(-0.4deg);
+  padding: clamp(1rem, 3vw, 2rem) 0;
+  color: var(--ink);
 }
 
 .live__kicker {
-  color: #e5513f;
+  color: var(--red);
   font-weight: 700;
 }
 
@@ -29,7 +26,7 @@
   height: 0.55em;
   margin-right: 0.5em;
   border-radius: 50%;
-  background: #e5513f;
+  background: var(--red);
   vertical-align: 0.1em;
   animation: blink 1.2s ease-in-out infinite;
 }
@@ -41,7 +38,7 @@
 .live__lead {
   margin-top: 0.8rem;
   font-size: clamp(1.15rem, 2.4vw, 1.6rem);
-  color: #d8d2c4;
+  color: var(--ink-2);
 }
 
 .live__number {
@@ -58,19 +55,19 @@
   font-weight: 700;
   font-size: 0.4em;
   letter-spacing: 0;
-  color: #9bb0f0;
+  color: var(--blue);
 }
 
 .live__sub {
   margin-top: 0.6rem !important;
   font-size: clamp(1.1rem, 2.2vw, 1.45rem);
-  color: #d8d2c4;
+  color: var(--ink-2);
 }
 
 .live__sub b {
   font-family: var(--font-hand);
   font-size: 1.4em;
-  color: #e8c547;
+  color: var(--red);
   font-variant-numeric: tabular-nums;
 }
 
@@ -79,7 +76,7 @@
   margin: 1.2rem auto 0 !important;
   font-family: var(--font-type);
   font-size: var(--text-xs);
-  color: #a9a294;
+  color: var(--grey);
 }
 
 /* ---------- чек ---------- */
@@ -335,11 +332,11 @@
 .quiz-card__options button:hover {
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 var(--ink);
-  background: #eef0f6;
+  background: rgba(35, 63, 143, 0.07);
 }
 
-.quiz-card__options button.is-right { background: #dbe7cf; }
-.quiz-card__options button.is-wrong { background: #f4d6d1; }
+.quiz-card__options button.is-right { background: rgba(35, 63, 143, 0.14); }
+.quiz-card__options button.is-wrong { background: rgba(207, 59, 44, 0.14); }
 
 .quiz-card__verdict {
   font-family: var(--font-hand);
@@ -435,7 +432,7 @@
 
 .promise-list {
   background:
-    repeating-linear-gradient(var(--card) 0 2.6rem, #dfe6ef 2.6rem calc(2.6rem + 1px)),
+    repeating-linear-gradient(var(--card) 0 2.6rem, rgba(35, 63, 143, 0.13) 2.6rem calc(2.6rem + 1px)),
     var(--card);
   box-shadow: var(--shadow);
   padding: 0.6rem 1.4rem 1rem;
@@ -600,30 +597,3 @@
 }
 
 .promise__en .r { font-size: 1.2em; }
-
-
-/* ---------- лёгкая бумага: счётчик на листе в клетку ---------- */
-/* скотч — в style.css (раздел «Лёгкая бумага») */
-.live {
-  color: var(--ink);
-  background:
-    linear-gradient(rgba(35, 63, 143, 0.075) 1px, transparent 1px) 0 0 / 22px 22px,
-    linear-gradient(90deg, rgba(35, 63, 143, 0.075) 1px, transparent 1px) 0 0 / 22px 22px,
-    var(--card);
-}
-.live__kicker { color: var(--red); }
-.live__kicker::before { background: var(--red); }
-.live__lead,
-.live__sub { color: var(--ink-2); }
-.live__unit { color: var(--blue); }
-.live__sub b { color: var(--red); }
-.live__note { color: var(--grey); }
-
-.quiz-card__options button {
-  border-width: 1px;
-  background: var(--card);
-  box-shadow: 2px 2px 0 rgba(28, 27, 24, 0.8);
-}
-.quiz-card__options button:hover { box-shadow: 3px 3px 0 rgba(28, 27, 24, 0.8); }
-
-.promise__box { border-width: 1.5px; }
