@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{var t=localStorage.getItem('gop-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <title data-i18n="exh.title">Exhibitions — Garbage of Paris</title>
   <meta name="description" data-i18n-content="exh.desc" content="A proposal for a photography exhibition in Paris: Garbage of Paris — Ce que la ville ne veut pas voir. For independent cultural spaces, galleries, associative cafés, universities and libraries." />
   <meta name="theme-color" content="#f7f4ee" />
@@ -71,6 +72,9 @@
         <button type="button" data-set-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">fr</button>
         <button type="button" data-set-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">ru</button>
       </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme" data-i18n-aria="theme.dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      </button>
     </nav>
   </header>
 
@@ -160,7 +164,7 @@
           </div>
           <a href="gallery.html" class="hand-link" data-i18n="exh.sel.all">the whole archive →</a>
         </div>
-        <p class="exh-intro" data-i18n="exh.sel.intro">Nine photographs from the archive, grouped into three themes. This is a first proposal, not a final selection: it can change with each venue.</p>
+        <p class="exh-intro" data-i18n="exh.sel.intro">Nine photographs from the archive, grouped into three themes. The site shows only part of the work: for the exhibition I will select the strongest pictures and agree on the selection with the venue in advance.</p>
 
         <div class="chapter">
           <div class="chapter__head">

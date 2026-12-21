@@ -1997,19 +1997,19 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 
 /* --- Шапка: тонкий лист кальки --- */
 .site-header {
-  background-color: rgba(247, 244, 238, 0.82);
+  background-color: color-mix(in srgb, var(--paper) 84%, transparent);
   -webkit-backdrop-filter: blur(10px) saturate(1.1);
           backdrop-filter: blur(10px) saturate(1.1);
-  border-bottom-color: rgba(216, 208, 192, 0.7);
+  border-bottom-color: var(--line);
 }
 
 /* --- Кнопки: бумажные ярлычки --- */
 .btn {
   border-width: 1px;
-  box-shadow: 2px 2px 0 rgba(28, 27, 24, 0.85);
+  box-shadow: 2px 2px 0 var(--ink);
 }
-.btn:hover  { box-shadow: 4px 4px 0 rgba(28, 27, 24, 0.85); }
-.btn:active { box-shadow: 1px 1px 0 rgba(28, 27, 24, 0.85); }
+.btn:hover  { box-shadow: 4px 4px 0 var(--ink); }
+.btn:active { box-shadow: 1px 1px 0 var(--ink); }
 
 .btn--ink {
   background: var(--ink);
@@ -2087,3 +2087,127 @@ html:lang(ru) .polaroid__photo.is-missing::after { content: 'фото'; }
 .pos { white-space: nowrap; }
 .section-header h2 .pos,
 .usage h2 .pos { margin-left: 0; }
+
+
+/* ============================================================
+   23. ТЁМНАЯ ТЕМА
+   Страница — тёмный стол, а полароиды, чек, карточки и листы
+   остаются бумагой. Цвета те же три: чернила, красный, синий
+   (синий светлее, чтобы читался на тёмном).
+   Включается по системной настройке или кнопкой в шапке.
+   ============================================================ */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:   #1c1b18;
+  --paper-2: #24231f;
+  --card:    #2b2a25;
+  --ink:     #f2eee6;
+  --ink-2:   rgba(242, 238, 230, 0.84);
+  --grey:    rgba(242, 238, 230, 0.58);
+  --line:    rgba(242, 238, 230, 0.16);
+  --red:     #e0503f;
+  --blue:    #9db0ec;
+  --shadow:  0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 30px -16px rgba(0, 0, 0, 0.75);
+  --circle-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 50' preserveAspectRatio='none'%3E%3Cpath d='M66 5C34 2 7 10 4 24c-3 15 27 23 59 22 33-1 55-9 53-23C114 9 86 2 50 7' fill='none' stroke='%239db0ec' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --paper:   #1c1b18;
+  --paper-2: #24231f;
+  --card:    #2b2a25;
+  --ink:     #f2eee6;
+  --ink-2:   rgba(242, 238, 230, 0.84);
+  --grey:    rgba(242, 238, 230, 0.58);
+  --line:    rgba(242, 238, 230, 0.16);
+  --red:     #e0503f;
+  --blue:    #9db0ec;
+  --shadow:  0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 30px -16px rgba(0, 0, 0, 0.75);
+  --circle-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 50' preserveAspectRatio='none'%3E%3Cpath d='M66 5C34 2 7 10 4 24c-3 15 27 23 59 22 33-1 55-9 53-23C114 9 86 2 50 7' fill='none' stroke='%239db0ec' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+}
+
+/* бумажные предметы — светлые в любой теме */
+:root[data-theme="dark"] .polaroid,
+:root[data-theme="dark"] .receipt,
+:root[data-theme="dark"] .index-card,
+:root[data-theme="dark"] .eco-teaser,
+:root[data-theme="dark"] .live,
+:root[data-theme="dark"] .manifesto-text,
+:root[data-theme="dark"] .quiz-card__face,
+:root[data-theme="dark"] .promise-list,
+:root[data-theme="dark"] .fiche,
+:root[data-theme="dark"] .exh-contact,
+:root[data-theme="dark"] .studio-card,
+:root[data-theme="dark"] .fact-card,
+:root[data-theme="dark"] .timeline__slot,
+:root[data-theme="dark"] .dict-entry__thumb,
+:root[data-theme="dark"] #back-to-top,
+:root[data-theme="dark"] .lb-frame {
+  --paper:   #f7f4ee;
+  --paper-2: #ebe5d8;
+  --card:    #fdfcf7;
+  --ink:     #1c1b18;
+  --ink-2:   #3b3934;
+  --grey:    #7a756b;
+  --line:    #d8d0c0;
+  --red:     #cf3b2c;
+  --blue:    #233f8f;
+  --circle-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 50' preserveAspectRatio='none'%3E%3Cpath d='M66 5C34 2 7 10 4 24c-3 15 27 23 59 22 33-1 55-9 53-23C114 9 86 2 50 7' fill='none' stroke='%23233f8f' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .polaroid,
+  :root:not([data-theme="light"]) .receipt,
+  :root:not([data-theme="light"]) .index-card,
+  :root:not([data-theme="light"]) .eco-teaser,
+  :root:not([data-theme="light"]) .live,
+  :root:not([data-theme="light"]) .manifesto-text,
+  :root:not([data-theme="light"]) .quiz-card__face,
+  :root:not([data-theme="light"]) .promise-list,
+  :root:not([data-theme="light"]) .fiche,
+  :root:not([data-theme="light"]) .exh-contact,
+  :root:not([data-theme="light"]) .studio-card,
+  :root:not([data-theme="light"]) .fact-card,
+  :root:not([data-theme="light"]) .timeline__slot,
+  :root:not([data-theme="light"]) .dict-entry__thumb,
+  :root:not([data-theme="light"]) #back-to-top,
+  :root:not([data-theme="light"]) .lb-frame {
+  --paper:   #f7f4ee;
+  --paper-2: #ebe5d8;
+  --card:    #fdfcf7;
+  --ink:     #1c1b18;
+  --ink-2:   #3b3934;
+  --grey:    #7a756b;
+  --line:    #d8d0c0;
+  --red:     #cf3b2c;
+  --blue:    #233f8f;
+  --circle-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 50' preserveAspectRatio='none'%3E%3Cpath d='M66 5C34 2 7 10 4 24c-3 15 27 23 59 22 33-1 55-9 53-23C114 9 86 2 50 7' fill='none' stroke='%23233f8f' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  color: var(--ink);
+  }
+}
+
+/* рисунки, стоящие прямо на странице (урна, багеты), — негативом */
+:root[data-theme="dark"] .dig__bin svg,
+:root[data-theme="dark"] .baguettes { filter: invert(1) hue-rotate(180deg) brightness(1.05); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dig__bin svg,
+  :root:not([data-theme="light"]) .baguettes { filter: invert(1) hue-rotate(180deg) brightness(1.05); }
+}
+
+/* кнопка темы в шапке */
+.theme-toggle {
+  order: 2;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-left: 0.4rem;
+  color: var(--ink-2);
+  border-radius: 50%;
+  transition: color var(--ease), transform 0.3s var(--ease-out);
+}
+.theme-toggle:hover { color: var(--ink); transform: rotate(-20deg); }
+.theme-toggle svg { width: 1.25rem; height: 1.25rem; }

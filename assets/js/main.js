@@ -650,10 +650,34 @@ function initLiveWaste() {
 }
 
 
+/* ---------- Тёмная тема: системная настройка или кнопка в шапке ---------- */
+function initTheme() {
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const isDark = () => root.getAttribute('data-theme') === 'dark' ||
+    (!root.hasAttribute('data-theme') && !!(media && media.matches));
+  const sync = () => {
+    const dark = isDark();
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => b.setAttribute('aria-pressed', String(dark)));
+    if (meta) meta.setAttribute('content', dark ? '#1c1b18' : '#f7f4ee');
+  };
+  document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('gop-theme', next); } catch (e) { /* приватный режим */ }
+      sync();
+    });
+  });
+  if (media && media.addEventListener) media.addEventListener('change', sync);
+  sync();
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   [
     initSplash, createLightbox, initMobileMenu, initGallery, initArchive,
-    initLatest, initStats, initBackToTop, initLangChange, initLiveWaste
+    initLatest, initStats, initBackToTop, initLangChange, initLiveWaste, initTheme
   ].forEach(fn => {
     try { fn(); } catch (err) { console.error(fn.name, err); }
   });

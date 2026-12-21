@@ -196,6 +196,7 @@
       'index.card.manifesto': 'Pourquoi les déchets méritent qu’on les regarde.',
       'index.card.open': 'ouvrir →',
       'index.card.read': 'lire →',
+      'theme.dark': 'Thème sombre',
       'index.card.exhibitions': 'Une proposition d’exposition photographique à Paris, pour les lieux et les commissaires.',
       'index.hero.caption': 'laissé devant la porte, Paris',
 
@@ -267,7 +268,7 @@
       'exh.sel.no': '§ 10.2 — une sélection',
       'exh.sel.h': 'une première sélection <span class="pos">n. f.</span>',
       'exh.sel.all': 'toute l’archive →',
-      'exh.sel.intro': 'Neuf photographies de l’archive, réunies en trois thèmes. C’est une première proposition, pas un accrochage définitif : elle peut évoluer selon le lieu.',
+      'exh.sel.intro': 'Neuf photographies de l’archive, réunies en trois thèmes. Le site ne montre qu’une partie du travail : pour l’exposition, je sélectionnerai les meilleures images et validerai la sélection avec le lieu en amont.',
       'exh.ch1.h': 'le privé, sur le trottoir',
       'exh.ch1.t': 'Matelas, chaises, pain, chaussures. Des objets de l’intérieur de nos maisons échouent sur le trottoir, encore marqués par ceux qui s’en servaient.',
       'exh.ch2.h': 'beau / repoussant',
@@ -557,6 +558,7 @@
       'index.card.manifesto': 'Почему на мусор стоит посмотреть внимательно.',
       'index.card.open': 'открыть →',
       'index.card.read': 'читать →',
+      'theme.dark': 'Тёмная тема',
       'index.card.exhibitions': 'Предложение фотовыставки в Париже — для площадок и кураторов.',
       'index.hero.caption': 'оставлено у двери, Париж',
 
@@ -628,7 +630,7 @@
       'exh.sel.no': '§ 10.2 — подборка',
       'exh.sel.h': 'первая подборка <span class="pos">сущ., ж. р.</span>',
       'exh.sel.all': 'весь архив →',
-      'exh.sel.intro': 'Девять фотографий из архива в трёх темах. Это первый вариант, а не окончательная экспозиция: подборка может меняться под площадку.',
+      'exh.sel.intro': 'Девять фотографий из архива в трёх темах. На сайте — только часть работ: для выставки я отберу лучшее и заранее согласую подборку с площадкой.',
       'exh.ch1.h': 'частное на тротуаре',
       'exh.ch1.t': 'Матрасы, стулья, хлеб, обувь. Вещи из наших домов оказываются на тротуаре и ещё хранят следы своих хозяев.',
       'exh.ch2.h': 'красивое / отталкивающее',
